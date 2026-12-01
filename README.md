@@ -10,6 +10,8 @@ Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGP
 4. Step through the diffs: `Ctrl+Alt+W` (`Cmd+Alt+W`) accepts the current diff tab and moves to the next one.
 5. Made a mistake? `Ctrl+Alt+Z` (`Cmd+Alt+Z`) undoes the last applied patch.
 
+Want to touch up the AI's code first? The right side of every diff is **editable** — your edits become what gets applied when you accept (or Apply Pending). The left side shows the current file and stays read-only.
+
 The **AI Patch** view in the Activity Bar (left sidebar) shows the files waiting in the diff tabs — click one to reopen its diff — plus quick access to every command. Its icon carries a badge with the number of pending files.
 
 If some edits could not be applied, the extension builds a failure report — the exact reason, a diagnostic hint, and the current file content. Copy it back into the chat (`AI Patch: Copy Failed Report`) and the AI can retry against up-to-date code.
@@ -88,10 +90,12 @@ npx @vscode/vsce package
 code --install-extension ai-patch-apply-<version>.vsix
 ```
 
+Then run **Developer: Reload Window** — the new version works in every project of your main VS Code.
+
 ## Development
 
 Open the folder in VS Code and press `F5`. A second window ("Extension Development Host") opens — test the command there.
 
-Run the unit tests with `npm test`. After changing UI strings, run `npm run check-l10n` to make sure every locale bundle is in sync. To run the live smoke test (real VS Code, 29 checks): `node scripts/verify-live.js` — the same test runs in CI on every push.
+Run the unit tests with `npm test`. After changing UI strings, run `npm run check-l10n` to make sure every locale bundle is in sync. To run the live smoke test (real VS Code, 37 checks): `node scripts/verify-live.js` — the same test runs in CI on every push.
 
 Bug reports and contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the few rules the codebase lives by. Found a problem? [Open an issue](https://github.com/OlyoshaOlyosha/ai-patch-apply/issues) (there is a template; a clipboard sample makes it fixable in minutes).
