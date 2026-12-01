@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (2026-12-01)
+
+- Marketplace metadata: broader search keywords (gemini, openai, copilot, paste, code edit) and categories. No code changes.
+
+
 ## 1.2.0 (2026-12-01)
 
 - Editable review: the right side of every diff tab is now editable — touch up the AI's code right in the diff before accepting. `Ctrl+Alt+W` and Apply Pending apply your edited text, and the edit survives a window reload with the rest of the review.
