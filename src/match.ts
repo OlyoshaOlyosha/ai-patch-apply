@@ -59,6 +59,20 @@ export function findUnclaimedFuzzy(
   return null;
 }
 
+export function hashText(s: string): string {
+  // Two independent 32-bit accumulators + the length: one 31-based 32-bit
+  // hash collides trivially ("Aa" and "BB") and would wrongly skip a
+  // different patch as "already applied".
+  let h1 = 0x811c9dc5;
+  let h2 = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = (h2 * 31 + c) | 0;
+  }
+  return (h1 >>> 0).toString(36) + '.' + (h2 >>> 0).toString(36) + ':' + s.length;
+}
+
 export function normalizePath(p: string): string {
   return p.replace(/^\.\//, '').replace(/\\/g, '/').trim();
 }
@@ -145,7 +159,6 @@ export function findUnclaimedFuzzyIndent(
 ): { idx: number; len: number } | null {
   const textLines = text.split("\n");
   const needleLines = needle.split("\n");
-  if (needleLines.length === 0) return null;
   if (needleLines.length > textLines.length) return null;
 
   const normNeedle = normalizeLines(needleLines);
@@ -242,7 +255,6 @@ export function findSimilarBlock(
 ): SimilarBlock | null {
   const textLines = text.split("\n");
   const needleLines = needle.split("\n");
-  if (needleLines.length === 0) return null;
   if (needleLines.length > textLines.length) return null;
 
   // Canonicalise as well — this function is a diagnostic, meant to find
