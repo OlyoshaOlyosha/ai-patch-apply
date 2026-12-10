@@ -11,8 +11,8 @@ package-lock.json
 # Local-only agent docs, scratch space and tool state
 AGENTS.md
 CLAUDE.md
-tech_instructions.md
-user_commands.md
+.memory/**
+.backup/**
 .opencode/**
 .agents/**
 .serena/**

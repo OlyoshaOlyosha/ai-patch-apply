@@ -147,10 +147,6 @@ async function revealPendingPreviews(): Promise<void> {
   }
 }
 
-export async function reopenPendingTabs(): Promise<void> {
-  await revealPendingPreviews();
-}
-
 // --- resumable review -------------------------------------------------------
 
 // Pending edits survive a window reload: the prepared changes are
@@ -295,14 +291,19 @@ export function clearPending(): void {
 export function removePendingFile(file: string): void {
   if (!pending) return;
   pending = pending.filter((p) => p.file !== file);
-  lastPendingHash = null;
-  if (pending.length === 0) pendingInitialCount = 0;
+  // Keep the clipboard hash while files remain: it is still the same patch,
+  // so re-pasting it reopens this review instead of rebuilding it and
+  // discarding the user's in-diff edits.
+  if (pending.length === 0) {
+    lastPendingHash = null;
+    pendingInitialCount = 0;
+  }
   fireChanged();
 }
 
 export async function notifySameClipboardPending(): Promise<void> {
   if (!pending || pending.length === 0) return;
-  await reopenPendingTabs();
+  await revealPendingPreviews();
   vscode.window.showInformationMessage(
     t('AI Patch: {0} pending — diff tabs are open.', pending.length),
   );
@@ -316,18 +317,14 @@ export async function notifySameClipboardPending(): Promise<void> {
 // saved straight into the memfs provider as the user types — a doc left
 // dirty would make every programmatic close (accept, apply, cancel) raise
 // the native "unsaved changes" prompt.
-// setTimeout/clearTimeout via globalThis — @types/node is deliberately not
-// pulled into the compile unit (see applier.ts delay()).
-const sched = globalThis as unknown as {
-  setTimeout: (cb: () => void, ms: number) => unknown;
-  clearTimeout: (handle: unknown) => void;
-};
-let persistTimer: unknown;
+// setTimeout/clearTimeout come from @types/node, already in the compile unit
+// (tsconfig `types: ["node"]`).
+let persistTimer: ReturnType<typeof setTimeout> | undefined;
 
 function schedulePersist(): void {
   if (!reviewContext) return;
-  if (persistTimer !== undefined) sched.clearTimeout(persistTimer);
-  persistTimer = sched.setTimeout(() => {
+  if (persistTimer !== undefined) clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => {
     persistTimer = undefined;
     if (reviewContext) void persistReview(reviewContext);
   }, 750);

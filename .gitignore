@@ -16,5 +16,5 @@ local/
 # AI project docs
 AGENTS.md
 CLAUDE.md
-tech_instructions.md
-user_commands.md
+.memory/
+.backup/

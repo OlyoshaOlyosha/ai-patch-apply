@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { parseClipboard } from './parser';
+import { hashText } from './match';
 import {
   prepareChanges,
   previewPrepared,
@@ -73,6 +74,21 @@ let lastProjectRoot: vscode.Uri | undefined;
 const HISTORY_KEY = 'aiPatch.patchHistory';
 const FAILED_STATE_KEY = 'aiPatch.lastFailedState';
 
+// One long-running command at a time: a second trigger while the first is
+// awaiting could apply the same patch twice (two undo snapshots, two saves).
+let busy = false;
+function serialized(fn: () => Promise<void>): () => Promise<void> {
+  return async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      await fn();
+    } finally {
+      busy = false;
+    }
+  };
+}
+
 function nowTime(): string {
   const d = new Date();
   const hh = String(d.getHours()).padStart(2, '0');
@@ -83,14 +99,6 @@ function nowTime(): string {
 
 function log(line: string): void {
   output.appendLine(`[${nowTime()}] ${line}`);
-}
-
-function hashText(s: string): string {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = (h * 31 + s.charCodeAt(i)) | 0;
-  }
-  return h.toString(36) + ':' + s.length;
 }
 
 // Patch-history journal. Mode comes from `aiPatch.patchHistory`:
@@ -191,7 +199,6 @@ function updateStatusBar(): void {
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
   output = vscode.window.createOutputChannel('AI Patch');
   context.subscriptions.push(output);
-  output.show(true);
   log('extension activated');
 
   context.subscriptions.push(
@@ -270,7 +277,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   const previewCmd = vscode.commands.registerCommand(
     'aiPatchApply.applyFromClipboard',
-    async () => {
+    serialized(async () => {
       try {
         const text = await vscode.env.clipboard.readText();
         log(`clipboard length: ${text.length}`);
@@ -482,14 +489,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           });
       } catch (err) {
         log(`ERROR: ${err}`);
-        vscode.window.showErrorMessage(`AI Patch: ${err}`);
+        vscode.window.showErrorMessage(
+          t('AI Patch: {0}', err instanceof Error ? err.message : String(err)),
+        );
       }
-    },
+    }),
   );
 
   const applyCmd = vscode.commands.registerCommand(
     'aiPatchApply.applyPending',
-    async () => {
+    serialized(async () => {
       const pending = getPending();
       if (!pending || pending.length === 0) {
         vscode.window.showInformationMessage(t('AI Patch: no pending edits'));
@@ -557,6 +566,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       }
 
       const count = fresh.length;
+      let committed = false;
       try {
         await pushSnapshot(context, fresh, getLastPendingHash());
 
@@ -564,6 +574,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         log(`Applying: ${count} file(s)`);
         const t0 = Date.now();
         await commitPrepared(fresh, log);
+        committed = true;
         const elapsed = Date.now() - t0;
         log(`Applied in ${elapsed}ms`);
         await recordHistory(
@@ -612,19 +623,25 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           });
       } catch (err) {
         log(`ERROR: ${err}`);
-        vscode.window.showErrorMessage(`AI Patch: ${err}`);
+        vscode.window.showErrorMessage(
+          t('AI Patch: {0}', err instanceof Error ? err.message : String(err)),
+        );
       } finally {
-        clearPending();
-        updateStatusBar();
-        decor?.clear();
-        setTabSyncSuppressed(true);
-        try {
-          await closeOldPreviews();
-        } finally {
-          setTabSyncSuppressed(false);
+        // A failed apply keeps the review open: losing the pending diffs
+        // would force the user to re-copy the whole patch from the chat.
+        if (committed) {
+          clearPending();
+          updateStatusBar();
+          decor?.clear();
+          setTabSyncSuppressed(true);
+          try {
+            await closeOldPreviews();
+          } finally {
+            setTabSyncSuppressed(false);
+          }
         }
       }
-    },
+    }),
   );
 
   const cancelCmd = vscode.commands.registerCommand(
@@ -770,7 +787,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   const acceptCurrentDiffCmd = vscode.commands.registerCommand(
     'aiPatchApply.acceptCurrentDiff',
-    async () => {
+    serialized(async () => {
       const pending = getPending();
       if (!pending || pending.length === 0) return;
 
@@ -827,7 +844,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         );
       } catch (err) {
         log(`ERROR applying ${p.file}: ${err}`);
-        vscode.window.showErrorMessage(`AI Patch: ${err}`);
+        vscode.window.showErrorMessage(
+          t('AI Patch: {0}', err instanceof Error ? err.message : String(err)),
+        );
         return;
       }
 
@@ -870,7 +889,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           }
         }
       }
-    },
+    }),
   );
 
   // Tree-view click: reopen the diff tab for one pending file. The tab may
@@ -931,7 +950,3 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   await vscode.commands.executeCommand('aiPatchApply.restorePendingReview');
 }
 
-export function deactivate(): void {
-  applyItem?.dispose();
-  failItem?.dispose();
-}

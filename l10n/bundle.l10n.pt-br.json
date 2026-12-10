@@ -60,5 +60,9 @@
   "Apply from Clipboard": "Aplicar da área de transferência",
   "Copy Prompt": "Copiar o prompt",
   "Copy Failed Report": "Copiar o relatório de falhas",
-  "AI Patch: review restored — {0} pending file(s).": "AI Patch: revisão restaurada — {0} arquivo(s) pendente(s)."
+  "AI Patch: review restored — {0} pending file(s).": "AI Patch: revisão restaurada — {0} arquivo(s) pendente(s).",
+  "AI Patch: {0}": "AI Patch: {0}",
+  "Will create new file here": "Um novo arquivo será criado aqui",
+  "Will be deleted": "Será excluído",
+  "Will be modified": "Será modificado"
 }

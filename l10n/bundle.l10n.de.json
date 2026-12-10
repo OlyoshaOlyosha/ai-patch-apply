@@ -60,5 +60,9 @@
   "Apply from Clipboard": "Aus der Zwischenablage anwenden",
   "Copy Prompt": "Prompt kopieren",
   "Copy Failed Report": "Fehlerbericht kopieren",
-  "AI Patch: review restored — {0} pending file(s).": "AI Patch: Review wiederhergestellt — {0} Datei(en) ausstehend."
+  "AI Patch: review restored — {0} pending file(s).": "AI Patch: Review wiederhergestellt — {0} Datei(en) ausstehend.",
+  "AI Patch: {0}": "AI Patch: {0}",
+  "Will create new file here": "Hier wird eine neue Datei erstellt",
+  "Will be deleted": "Wird gelöscht",
+  "Will be modified": "Wird geändert"
 }

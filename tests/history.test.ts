@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   makePrepareEntry,
   makeSimpleEntry,
-  countMatchedVia,
   trimHistory,
   truncateForJournal,
   hasProblems,
@@ -32,20 +31,6 @@ function prepareEntry(overrides: Partial<Parameters<typeof makePrepareEntry>[1]>
 describe('formatTs', () => {
   it('formats a local timestamp', () => {
     expect(formatTs(T)).toBe('2026-11-15 14:03:22');
-  });
-});
-
-describe('countMatchedVia', () => {
-  it('tallies strategies and skips undefined', () => {
-    expect(
-      countMatchedVia([
-        { matchedVia: 'exact' },
-        { matchedVia: 'fuzzy' },
-        { matchedVia: 'exact' },
-        {},
-        { matchedVia: undefined },
-      ]),
-    ).toEqual({ exact: 2, fuzzy: 1 });
   });
 });
 

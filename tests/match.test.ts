@@ -11,7 +11,23 @@ import {
   detectEol,
   normalizeEol,
   langFromPath,
+  hashText,
 } from '../src/match';
+
+describe('hashText', () => {
+  it('is deterministic', () => {
+    expect(hashText('same text')).toBe(hashText('same text'));
+  });
+
+  it('does not collide on the classic 31-hash pair', () => {
+    // "Aa" and "BB" collide under a single 31-based 32-bit hash.
+    expect(hashText('Aa')).not.toBe(hashText('BB'));
+  });
+
+  it('differs for texts differing only in order', () => {
+    expect(hashText('ab')).not.toBe(hashText('ba'));
+  });
+});
 
 describe('findUnclaimed', () => {
   it('finds exact match', () => {

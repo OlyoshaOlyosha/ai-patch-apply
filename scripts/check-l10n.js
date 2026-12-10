@@ -7,20 +7,20 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
+const outDir = path.join(root, 'out');
+if (!fs.existsSync(outDir)) {
+  console.error('out/ not found — run `npm run compile` first.');
+  process.exit(1);
+}
 // Scan every compiled module — new src/*.js files must not silently escape
 // the gate when the codebase is split further.
 const files = fs
-  .readdirSync(path.join(root, 'out'))
+  .readdirSync(outDir)
   .filter((f) => f.endsWith('.js'));
 
 let code = '';
 for (const f of files) {
-  const p = path.join(root, 'out', f);
-  if (!fs.existsSync(p)) {
-    console.error(`out/${f} not found — run \`npm run compile\` first.`);
-    process.exit(1);
-  }
-  code += fs.readFileSync(p, 'utf8');
+  code += fs.readFileSync(path.join(outDir, f), 'utf8');
 }
 
 const used = new Set();

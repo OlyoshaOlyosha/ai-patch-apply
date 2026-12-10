@@ -60,5 +60,9 @@
   "Apply from Clipboard": "クリップボードから適用",
   "Copy Prompt": "プロンプトをコピー",
   "Copy Failed Report": "失敗レポートをコピー",
-  "AI Patch: review restored — {0} pending file(s).": "AI Patch: レビューを復元しました — 保留中のファイル {0} 個。"
+  "AI Patch: review restored — {0} pending file(s).": "AI Patch: レビューを復元しました — 保留中のファイル {0} 個。",
+  "AI Patch: {0}": "AI Patch: {0}",
+  "Will create new file here": "ここに新しいファイルが作成されます",
+  "Will be deleted": "削除されます",
+  "Will be modified": "変更されます"
 }
