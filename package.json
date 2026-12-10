@@ -27,10 +27,6 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": [
-    "AI",
-    "Other"
-  ],
   "main": "./out/extension.js",
   "activationEvents": [
     "onStartupFinished"
