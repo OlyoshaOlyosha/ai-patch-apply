@@ -30,7 +30,7 @@
   "AI Patch: redone {0} file(s).": "AI Patch : {0} fichier(s) rétabli(s).",
   "AI Patch: redone {0}, skipped {1} (changed manually).": "AI Patch : {0} rétabli(s), {1} ignoré(s) (modifiés manuellement).",
   "AI Patch: {0} pending — diff tabs are open.": "AI Patch : {0} en attente — les onglets de diff sont ouverts.",
-  "AI Patch: all changes are already in the files ({0}). Nothing applied.": "AI Patch : toutes les modifications sont déjà dans les fichiers ({0}). Rien d'appliqué.",
+  "AI Patch: all changes are already in the files ({0}). Nothing applied.": "AI Patch : toutes les modifications sont déjà dans les fichiers ({0}). Rien n'a été appliqué.",
   ", already applied: {0}": ", déjà appliqué : {0}",
   "AI Patch: nothing to apply{0} ({1} failures).": "AI Patch : rien à appliquer{0} ({1} erreurs).",
   "  • {0} — {1} of {2}": "  • {0} — {1} sur {2}",

@@ -12,7 +12,7 @@
   "AI Patch: no changes found": "AI Patch: не найдено ни одного блока изменений",
   "Copy report for AI": "Скопировать отчёт для ИИ",
   "Show log": "Показать лог",
-  "AI Patch: unsaved changes in files ({0}). Preview uses the current state from the editor.": "AI Patch: в файлах есть несохранённые правки ({0}). Preview использует актуальное состояние из редактора.",
+  "AI Patch: unsaved changes in files ({0}). Preview uses the current state from the editor.": "AI Patch: в файлах есть несохранённые правки ({0}). Предпросмотр использует актуальное состояние из редактора.",
   "🔴 AI Patch: file rejected entirely — too many failures.": "🔴 AI Patch: файл отклонён целиком — слишком много ошибок.",
   "The AI seems to have stale file state. RECOMMENDATION: start a new chat.": "Похоже, ИИ забыл состояние этих файлов. РЕКОМЕНДАЦИЯ: начать новый чат с ИИ.",
   "Apply": "Применить",

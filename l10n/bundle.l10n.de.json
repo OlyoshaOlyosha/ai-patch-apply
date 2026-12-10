@@ -24,7 +24,7 @@
   "AI Patch: no failures to report": "AI Patch: Keine Fehler zu melden",
   "AI Patch: failure list cleared": "AI Patch: Fehlerliste geleert",
   "AI Patch: nothing to undo": "AI Patch: Nichts rückgängig zu machen",
-  "AI Patch: nothing to redo": "AI Patch: nichts wiederherzustellen",
+  "AI Patch: nothing to redo": "AI Patch: nichts zu wiederholen",
   "AI Patch: undone {0} file(s). Redo: Ctrl+Alt+Y.": "AI Patch: {0} Datei(en) rückgängig gemacht. Wiederherstellen: Ctrl+Alt+Y.",
   "AI Patch: undone {0}, skipped {1} (changed manually). Redo: Ctrl+Alt+Y.": "AI Patch: {0} rückgängig gemacht, {1} übersprungen (manuell geändert). Wiederherstellen: Ctrl+Alt+Y.",
   "AI Patch: redone {0} file(s).": "AI Patch: {0} Datei(en) wiederhergestellt.",

@@ -44,7 +44,7 @@
   "AI Patch: applied {0} file(s).{1} Undo: Ctrl+Alt+Z.": "AI Patch: aplicado(s) {0} arquivo(s).{1} Desfazer: Ctrl+Alt+Z.",
   "AI Patch: report copied ({0} failures, {1} chars). Paste it into the AI chat.": "AI Patch: relatório copiado ({0} falhas, {1} caracteres). Cole no chat da IA.",
   "AI Patch: prompt copied ({0} chars). Paste it into the AI chat.": "AI Patch: prompt copiado ({0} caracteres). Cole no chat da IA.",
-  "AI Patch: {0} changed since preview — not applying. Press Ctrl+Alt+V again.": "AI Patch: {0} mudou desde o preview — não aplicando. Pressione Ctrl+Alt+V novamente.",
+  "AI Patch: {0} changed since preview — not applying. Press Ctrl+Alt+V again.": "AI Patch: {0} mudou desde o preview — não será aplicado. Pressione Ctrl+Alt+V novamente.",
   "AI Patch: all done — applied {0} file(s). Undo: Ctrl+Alt+Z.": "AI Patch: tudo concluído — aplicado(s) {0} arquivo(s). Desfazer: Ctrl+Alt+Z.",
   "Modified": "Modificado",
   "New file": "Novo arquivo",
