@@ -60,5 +60,9 @@
   "Apply from Clipboard": "从剪贴板应用",
   "Copy Prompt": "复制提示词",
   "Copy Failed Report": "复制失败报告",
-  "AI Patch: review restored — {0} pending file(s).": "AI Patch：评审已恢复 — {0} 个待处理文件。"
+  "AI Patch: review restored — {0} pending file(s).": "AI Patch：评审已恢复 — {0} 个待处理文件。",
+  "AI Patch: {0}": "AI Patch：{0}",
+  "Will create new file here": "将在此处创建新文件",
+  "Will be deleted": "将被删除",
+  "Will be modified": "将被修改"
 }

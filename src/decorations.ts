@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import { PreparedChange } from './applier';
 
+const t = vscode.l10n.t;
+
 type PatchState = 'modified' | 'new' | 'deleted';
 
 export class PatchDecorationProvider implements vscode.FileDecorationProvider {
@@ -46,20 +48,20 @@ export class PatchDecorationProvider implements vscode.FileDecorationProvider {
       return {
         badge: '+',
         color: new vscode.ThemeColor('charts.blue'),
-        tooltip: 'Will create new file here',
+        tooltip: t('Will create new file here'),
       };
     }
     if (s === 'deleted') {
       return {
         badge: '✗',
         color: new vscode.ThemeColor('charts.red'),
-        tooltip: 'Will be deleted',
+        tooltip: t('Will be deleted'),
       };
     }
     return {
       badge: '✎',
       color: new vscode.ThemeColor('charts.purple'),
-      tooltip: 'Will be modified',
+      tooltip: t('Will be modified'),
     };
   }
 
