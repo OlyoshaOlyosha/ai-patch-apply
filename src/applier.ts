@@ -685,16 +685,7 @@ export function langFromUri(uri: vscode.Uri): string {
 }
 
 function delay(ms: number): Promise<void> {
-  // `setTimeout` is a Node.js global; declared via globalThis to avoid
-  // pulling in @types/node into the compile unit.
-  return new Promise<void>((resolve) => {
-    const t = (
-      globalThis as unknown as {
-        setTimeout: (cb: () => void, ms: number) => unknown;
-      }
-    ).setTimeout;
-    t(resolve, ms);
-  });
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 
 export async function resolveFile(

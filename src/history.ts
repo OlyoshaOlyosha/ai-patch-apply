@@ -117,18 +117,6 @@ export function formatTs(ts: number): string {
   );
 }
 
-/** Tallies a match-strategy histogram from anything carrying `matchedVia`. */
-export function countMatchedVia(
-  items: ReadonlyArray<{ matchedVia?: MatchStrategy }>,
-): Partial<Record<MatchStrategy, number>> {
-  const out: Partial<Record<MatchStrategy, number>> = {};
-  for (const it of items) {
-    if (!it.matchedVia) continue;
-    out[it.matchedVia] = (out[it.matchedVia] ?? 0) + 1;
-  }
-  return out;
-}
-
 export function makePrepareEntry(
   ts: number,
   params: {

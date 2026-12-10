@@ -59,7 +59,7 @@ export class PatchFileSystemProvider implements vscode.FileSystemProvider {
 
   // Flat virtual fs: files live at the scheme root, no directories or moves.
   readDirectory(): Array<[string, vscode.FileType]> {
-    throw vscode.FileSystemError.FileNotFound(vscode.Uri.parse(`${MEMFS_SCHEME}:/`));
+    throw vscode.FileSystemError.FileNotFound();
   }
 
   createDirectory(): void {
