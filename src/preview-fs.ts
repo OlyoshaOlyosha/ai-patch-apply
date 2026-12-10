@@ -12,6 +12,9 @@ import * as vscode from 'vscode';
 export const MEMFS_SCHEME = 'ai-patch-mem';
 
 const contents = new Map<string, Uint8Array>();
+// A real mtime per entry: VS Code uses it for change/conflict detection, and
+// a constant 0 makes a doc look never (or always) changed.
+const mtimes = new Map<string, number>();
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -21,7 +24,8 @@ export class PatchFileSystemProvider implements vscode.FileSystemProvider {
 
   stat(uri: vscode.Uri): vscode.FileStat {
     const data = this.readData(uri);
-    return { type: vscode.FileType.File, ctime: 0, mtime: 0, size: data.byteLength };
+    const mtime = mtimes.get(uri.toString()) ?? 0;
+    return { type: vscode.FileType.File, ctime: mtime, mtime, size: data.byteLength };
   }
 
   readFile(uri: vscode.Uri): Uint8Array {
@@ -42,6 +46,7 @@ export class PatchFileSystemProvider implements vscode.FileSystemProvider {
       throw vscode.FileSystemError.FileNotFound(uri);
     }
     contents.set(key, content);
+    mtimes.set(key, Date.now());
     this.emitter.fire([
       {
         uri,
@@ -54,6 +59,7 @@ export class PatchFileSystemProvider implements vscode.FileSystemProvider {
     if (!contents.delete(uri.toString())) {
       throw vscode.FileSystemError.FileNotFound(uri);
     }
+    mtimes.delete(uri.toString());
     this.emitter.fire([{ uri, type: vscode.FileChangeType.Deleted }]);
   }
 
@@ -92,9 +98,11 @@ export function makeEditableUri(file: string, content: string): vscode.Uri {
       .slice(2, 8)}`,
   );
   contents.set(uri.toString(), encoder.encode(content));
+  mtimes.set(uri.toString(), Date.now());
   return uri;
 }
 
 export function clearEditable(): void {
   contents.clear();
+  mtimes.clear();
 }

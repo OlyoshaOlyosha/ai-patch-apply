@@ -144,9 +144,28 @@ async function recordHistory(
 
 // lastFailed survives a window reload: the failure report button and the
 // "copy for AI" flow stay usable after restarting VS Code.
+/** Cap for the persisted failure state. */
+const FAILED_STATE_MAX_ENTRIES = 50;
+
+// globalState is rewritten on every change and read at startup, so persist a
+// bounded copy. The full fragments stay in memory for this session's report.
+function failedStateCopy(): Failed[] {
+  return lastFailed.slice(0, FAILED_STATE_MAX_ENTRIES).map((f) => ({
+    ...f,
+    before: truncateForJournal(f.before),
+    after: truncateForJournal(f.after) ?? '',
+    similarBlock: f.similarBlock
+      ? {
+          ...f.similarBlock,
+          snippet: truncateForJournal(f.similarBlock.snippet) ?? '',
+        }
+      : undefined,
+  }));
+}
+
 async function saveFailedState(context: vscode.ExtensionContext): Promise<void> {
   await context.globalState.update(FAILED_STATE_KEY, {
-    failed: lastFailed,
+    failed: failedStateCopy(),
     projectRoot: lastProjectRoot ? lastProjectRoot.fsPath : undefined,
   });
 }

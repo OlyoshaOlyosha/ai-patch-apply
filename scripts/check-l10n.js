@@ -44,5 +44,27 @@ for (const f of fs.readdirSync(path.join(root, 'l10n'))) {
   if (extra.length) console.log('  EXTRA:', JSON.stringify(extra));
   bad += missing.length + extra.length;
 }
+
+// Manifest strings: a %key% in package.json must exist in package.nls.json
+// (English base) and in every package.nls.<locale>.json, with no dead keys.
+// A missing one renders as the raw %key% in the command palette.
+const manifest = JSON.stringify(
+  JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')),
+);
+const nlsRefs = new Set(
+  (manifest.match(/%[A-Za-z0-9_.]+%/g) || []).map((s) => s.slice(1, -1)),
+);
+console.log('manifest keys referenced:', nlsRefs.size);
+for (const f of fs.readdirSync(root)) {
+  if (!/^package\.nls.*\.json$/.test(f)) continue;
+  const bundle = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+  const missing = [...nlsRefs].filter((k) => !(k in bundle));
+  const extra = Object.keys(bundle).filter((k) => !nlsRefs.has(k));
+  console.log(f, '| missing:', missing.length, '| extra:', extra.length);
+  if (missing.length) console.log('  MISSING:', JSON.stringify(missing));
+  if (extra.length) console.log('  EXTRA:', JSON.stringify(extra));
+  bad += missing.length + extra.length;
+}
+
 console.log(bad === 0 ? 'ALL KEYSETS MATCH' : 'MISMATCHES FOUND: ' + bad);
 process.exitCode = bad === 0 ? 0 : 1;
