@@ -77,6 +77,27 @@ export function normalizePath(p: string): string {
   return p.replace(/^\.\//, '').replace(/\\/g, '/').trim();
 }
 
+// An AI often prefixes a path with the workspace folder name ("myproj/src/a.ts").
+// Splits that prefix off, but only when it really names a folder: in a
+// multi-root workspace the prefix decides WHICH folder the path belongs to,
+// so callers must resolve `rest` against that folder, not against some other
+// root. Returns the full normalized path when there is no such prefix.
+export function splitWorkspaceFolder(
+  file: string,
+  folderNames: string[],
+): { folder?: string; rest: string } {
+  const normalized = normalizePath(file);
+  const firstSeg = normalized.split('/')[0];
+  if (
+    firstSeg &&
+    normalized.length > firstSeg.length &&
+    folderNames.includes(firstSeg)
+  ) {
+    return { folder: firstSeg, rest: normalized.slice(firstSeg.length + 1) };
+  }
+  return { rest: normalized };
+}
+
 export function preview(s: string): string {
   const firstLine = s.split('\n').find((l) => l.trim().length > 0) ?? '';
   const trimmed = firstLine.trim();

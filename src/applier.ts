@@ -13,6 +13,7 @@ import {
   SimilarBlock,
   CharDiff,
   normalizePath,
+  splitWorkspaceFolder,
   preview,
   detectEol,
   normalizeEol,
@@ -115,12 +116,23 @@ export async function prepareChanges(
     }
   }
 
+  // Group changes per file. On Windows the path is case-insensitive and may
+  // carry doubled separators, so `src/Utils.ts` and `src/utils.ts` are the
+  // same file: merging them keeps every hunk. Split groups would each be
+  // computed from the same original text and the last edit would silently
+  // win in the workspace edit.
   const byFile = new Map<string, Change[]>();
+  const displayKey = new Map<string, string>();
   for (const c of validChanges) {
-    const key = normalizePath(c.file);
-    const arr = byFile.get(key);
-    if (arr) arr.push(c);
-    else byFile.set(key, [c]);
+    const key = normalizePath(c.file).replace(/\/+/g, '/');
+    const canonical = process.platform === 'win32' ? key.toLowerCase() : key;
+    const shown = displayKey.get(canonical);
+    if (shown) {
+      byFile.get(shown)!.push(c);
+      continue;
+    }
+    displayKey.set(canonical, key);
+    byFile.set(key, [c]);
   }
 
   const prepared: PreparedChange[] = [];
@@ -144,7 +156,12 @@ export async function prepareChanges(
 
     if (wantsNew) {
       const uri = resolveNewFilePath(file, projectRoot);
-      if (!isInside(projectRoot, uri)) {
+      // The boundary is the whole workspace, not the preferred root: a new
+      // file may legitimately belong to another workspace folder.
+      const insideWorkspace = (vscode.workspace.workspaceFolders ?? []).some(
+        (f) => isInside(f.uri, uri),
+      );
+      if (!insideWorkspace) {
         for (const c of fileChanges) {
           failed.push({
             file,
@@ -631,13 +648,17 @@ async function ensureParentDir(fileUri: vscode.Uri): Promise<void> {
 }
 
 function resolveNewFilePath(file: string, root: vscode.Uri): vscode.Uri {
-  const normalized = normalizePath(file);
-  const firstSeg = normalized.split('/')[0];
   const folders = vscode.workspace.workspaceFolders ?? [];
-  if (firstSeg && folders.some((f) => f.name === firstSeg)) {
-    return vscode.Uri.joinPath(root, normalized.slice(firstSeg.length + 1));
+  const { folder, rest } = splitWorkspaceFolder(
+    file,
+    folders.map((f) => f.name),
+  );
+  // Same rule as resolveFile: a leading folder name picks that folder.
+  if (folder) {
+    const owner = folders.find((f) => f.name === folder)!;
+    return vscode.Uri.joinPath(owner.uri, rest);
   }
-  return vscode.Uri.joinPath(root, normalized);
+  return vscode.Uri.joinPath(root, rest);
 }
 
 async function pathExists(uri: vscode.Uri): Promise<boolean> {
@@ -693,43 +714,37 @@ export async function resolveFile(
   preferredRoot?: vscode.Uri,
 ): Promise<vscode.Uri | undefined> {
   const folders = vscode.workspace.workspaceFolders ?? [];
-  const normalized = normalizePath(file);
-  const candidates: string[] = [normalized];
+  const { folder, rest } = splitWorkspaceFolder(
+    file,
+    folders.map((f) => f.name),
+  );
 
-  const firstSeg = normalized.split('/')[0];
-  if (firstSeg && folders.some((f) => f.name === firstSeg)) {
-    const stripped = normalized.slice(firstSeg.length + 1);
-    if (stripped) candidates.push(stripped);
-  }
-
-  if (preferredRoot) {
-    for (const cand of candidates) {
-      const uri = vscode.Uri.joinPath(preferredRoot, cand);
-      if (!isInside(preferredRoot, uri)) continue;
-      try {
-        await vscode.workspace.fs.stat(uri);
-        return uri;
-      } catch {
-        // try next
-      }
+  const tryStat = async (uri: vscode.Uri, root: vscode.Uri): Promise<vscode.Uri | undefined> => {
+    if (!isInside(root, uri)) return undefined;
+    try {
+      await vscode.workspace.fs.stat(uri);
+      return uri;
+    } catch {
+      return undefined;
     }
-    // Do not fall back to other folders: if the AI pointed to a file that
-    // should be in the project root but is not, resolving it elsewhere is
-    // almost always wrong (e.g. calc/README.md missing, ai-patch-apply/README.md exists).
-    return undefined;
+  };
+
+  // A leading folder name means THAT folder, not the preferred root: in a
+  // multi-root workspace the change may belong to a different folder, and
+  // resolving it against the wrong root would silently edit the wrong file.
+  if (folder) {
+    const owner = folders.find((f) => f.name === folder)!;
+    const uri = await tryStat(vscode.Uri.joinPath(owner.uri, rest), owner.uri);
+    if (uri) return uri;
   }
 
-  for (const folder of folders) {
-    for (const cand of candidates) {
-      const uri = vscode.Uri.joinPath(folder.uri, cand);
-      if (!isInside(folder.uri, uri)) continue;
-      try {
-        await vscode.workspace.fs.stat(uri);
-        return uri;
-      } catch {
-        // try next
-      }
-    }
+  const roots = preferredRoot ? [preferredRoot] : folders.map((f) => f.uri);
+  for (const root of roots) {
+    const uri = await tryStat(vscode.Uri.joinPath(root, rest), root);
+    if (uri) return uri;
   }
+  // Do not fall back to other folders when a preferred root is given: if the
+  // AI pointed to a file that should be in the project root but is not,
+  // resolving it elsewhere is almost always wrong.
   return undefined;
 }

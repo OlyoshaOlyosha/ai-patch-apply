@@ -202,7 +202,11 @@ async function stepBackward(
         const edit = new vscode.WorkspaceEdit();
         edit.createFile(uri, { overwrite: false, ignoreIfExists: false });
         edit.insert(uri, new vscode.Position(0, 0), file.originalContent);
-        await vscode.workspace.applyEdit(edit);
+        if (!(await vscode.workspace.applyEdit(edit))) {
+          log(`  skip ${file.uri}: edit was rejected`);
+          skipped.push(file.uri);
+          continue;
+        }
         const newDoc = await vscode.workspace.openTextDocument(uri);
         await newDoc.save();
         log(`  restored ${file.uri}`);
@@ -220,7 +224,11 @@ async function stepBackward(
           doc.positionAt(doc.getText().length),
         );
         edit.replace(uri, fullRange, file.originalContent);
-        await vscode.workspace.applyEdit(edit);
+        if (!(await vscode.workspace.applyEdit(edit))) {
+          log(`  skip ${file.uri}: edit was rejected`);
+          skipped.push(file.uri);
+          continue;
+        }
         await doc.save();
         log(`  restored ${file.uri}`);
         restored.push(file.uri);
@@ -262,7 +270,11 @@ async function stepForward(
         const edit = new vscode.WorkspaceEdit();
         edit.createFile(uri, { overwrite: false, ignoreIfExists: false });
         edit.insert(uri, new vscode.Position(0, 0), file.newContent);
-        await vscode.workspace.applyEdit(edit);
+        if (!(await vscode.workspace.applyEdit(edit))) {
+          log(`  skip ${file.uri}: edit was rejected`);
+          skipped.push(file.uri);
+          continue;
+        }
         const doc = await vscode.workspace.openTextDocument(uri);
         await doc.save();
         log(`  re-created ${file.uri}`);
@@ -290,7 +302,11 @@ async function stepForward(
           doc.positionAt(doc.getText().length),
         );
         edit.replace(uri, fullRange, file.newContent);
-        await vscode.workspace.applyEdit(edit);
+        if (!(await vscode.workspace.applyEdit(edit))) {
+          log(`  skip ${file.uri}: edit was rejected`);
+          skipped.push(file.uri);
+          continue;
+        }
         await doc.save();
         log(`  re-applied ${file.uri}`);
         restored.push(file.uri);

@@ -7,12 +7,39 @@ import {
   looksLikeJunk,
   pathIsInside,
   normalizePath,
+  splitWorkspaceFolder,
   preview,
   detectEol,
   normalizeEol,
   langFromPath,
   hashText,
 } from '../src/match';
+
+describe('splitWorkspaceFolder', () => {
+  it('splits a leading folder name', () => {
+    expect(splitWorkspaceFolder('A/src/foo.ts', ['A', 'B'])).toEqual({
+      folder: 'A',
+      rest: 'src/foo.ts',
+    });
+  });
+
+  it('keeps the path when the first segment is not a folder', () => {
+    expect(splitWorkspaceFolder('src/foo.ts', ['A', 'B'])).toEqual({
+      rest: 'src/foo.ts',
+    });
+  });
+
+  it('does not treat a bare folder name as a prefix', () => {
+    expect(splitWorkspaceFolder('A', ['A'])).toEqual({ rest: 'A' });
+  });
+
+  it('normalizes separators before splitting', () => {
+    expect(splitWorkspaceFolder('A\\src\\foo.ts', ['A'])).toEqual({
+      folder: 'A',
+      rest: 'src/foo.ts',
+    });
+  });
+});
 
 describe('hashText', () => {
   it('is deterministic', () => {
