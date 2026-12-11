@@ -1,0 +1,183 @@
+/* Activity Bar panel. Colours come from the active theme, so the page
+   follows light/dark/high-contrast without its own palette. */
+body {
+  margin: 0;
+  padding: 10px 8px 16px;
+  color: var(--vscode-foreground);
+  background: var(--vscode-sideBar-background, transparent);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  line-height: 1.4;
+}
+
+header {
+  padding: 2px 4px 10px;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tagline {
+  margin-top: 2px;
+  opacity: 0.75;
+  font-size: 12px;
+}
+
+.card {
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid var(--vscode-panel-border, var(--vscode-widget-border, transparent));
+  border-radius: 6px;
+  background: var(--vscode-editorWidget-background, transparent);
+}
+
+.step {
+  display: flex;
+  gap: 8px;
+  padding: 4px 2px;
+}
+
+.num {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+}
+
+.step-title {
+  font-weight: 600;
+}
+
+.step-desc {
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+.cta {
+  margin-top: 6px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 5px 8px;
+  border: 1px solid var(--vscode-button-border, var(--vscode-panel-border, transparent));
+  border-radius: 4px;
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  background: var(--vscode-button-secondaryBackground, transparent);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--vscode-button-secondaryHoverBackground, var(--vscode-list-hoverBackground));
+}
+
+.btn.primary {
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+}
+
+.btn.primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.btn-icon {
+  flex: none;
+  width: 14px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 4px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.count {
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--vscode-badge-foreground);
+  background: var(--vscode-badge-background);
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--vscode-foreground);
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.file-icon {
+  flex: none;
+  width: 12px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-stat {
+  flex: none;
+  opacity: 0.7;
+  font-size: 11px;
+}
+
+.row-actions {
+  margin-top: 6px;
+}
+
+.actions .btn {
+  margin-top: 4px;
+}
+
+.empty {
+  padding: 4px 2px;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.failed {
+  margin-top: 6px;
+  color: var(--vscode-errorForeground);
+  font-size: 12px;
+}

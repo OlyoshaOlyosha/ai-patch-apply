@@ -236,8 +236,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   applyItem.command = 'aiPatchApply.applyPending';
   context.subscriptions.push(applyItem);
 
-  patchView = new PatchViewProvider();
-  context.subscriptions.push(patchView.register('aiPatchApply.view'));
+  patchView = new PatchViewProvider(context.extensionUri);
+  context.subscriptions.push(
+    vscode.window.registerWebviewViewProvider(PatchViewProvider.viewType, patchView),
+  );
 
   failItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 999);
   failItem.command = 'aiPatchApply.copyFailedReport';
@@ -911,18 +913,23 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }),
   );
 
-  // Tree-view click: reopen the diff tab for one pending file. The tab may
-  // already be gone (closed manually) — in that case there is nothing to show.
+  // Panel/webview click: reopen the diff tab for one pending file. The tab
+  // may already be gone (closed manually) — nothing to show then. The page
+  // sends only the file name, so resolve it against the real pending list
+  // here instead of trusting the webview with a change object.
   const openPendingCmd = vscode.commands.registerCommand(
     'aiPatchApply.openPending',
-    async (change: PreparedChange) => {
+    async (target: PreparedChange | string) => {
+      const file = typeof target === 'string' ? target : target.file;
+      const pending = getPending()?.find((p) => p.file === file);
+      if (!pending) return;
       for (const group of vscode.window.tabGroups.all) {
         for (const tab of group.tabs) {
           const input = tab.input;
           if (!(input instanceof vscode.TabInputTextDiff)) continue;
           const label = typeof tab.label === 'string' ? tab.label : '';
           if (!LABEL_PREFIXES.some((p) => label.startsWith(p))) continue;
-          if (extractFileFromLabel(label) !== change.file) continue;
+          if (extractFileFromLabel(label) !== pending.file) continue;
           await vscode.commands.executeCommand(
             'vscode.diff',
             input.original,

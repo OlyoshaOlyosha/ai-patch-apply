@@ -11,7 +11,6 @@
   "config.patchHistory.off": "Ne pas conserver d’historique des correctifs.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "Copie une réponse de l'IA avec des blocs de code BEFORE/AFTER, puis appuie sur Ctrl+Alt+V (ou [Appliquer depuis le presse-papiers](command:aiPatchApply.applyFromClipboard)). Chaque fichier s'ouvre en onglet diff : vérifie, modifie la partie droite si besoin, accepte avec Ctrl+Alt+W.\n\nL'IA ne répond pas au bon format ? [Copie le prompt pour l'IA](command:aiPatchApply.copyPrompt) et colle-le d'abord dans le chat.",
   "command.apply": "Appliquer depuis le presse-papiers",
   "command.applyPending": "Appliquer les modifications en attente",
   "command.cancelPending": "Annuler les modifications en attente",

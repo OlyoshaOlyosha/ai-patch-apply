@@ -194,16 +194,11 @@
       "aiPatch": [
         {
           "id": "aiPatchApply.view",
-          "name": "%views.view%"
+          "name": "%views.view%",
+          "type": "webview"
         }
       ]
     },
-    "viewsWelcome": [
-      {
-        "view": "aiPatchApply.view",
-        "contents": "%welcome.start%"
-      }
-    ],
     "walkthroughs": [
       {
         "id": "aiPatchApply.getStarted",

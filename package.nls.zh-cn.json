@@ -11,7 +11,6 @@
   "config.patchHistory.off": "不保留补丁历史。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "复制包含 BEFORE/AFTER 代码块的 AI 回复，然后按 Ctrl+Alt+V（或 [从剪贴板应用](command:aiPatchApply.applyFromClipboard)）。每个文件都会以 diff 标签页打开：查看、必要时编辑右侧，按 Ctrl+Alt+W 接受。\n\nAI 回复格式不对？先 [复制给 AI 的提示词](command:aiPatchApply.copyPrompt) 粘贴到对话中。",
   "command.apply": "从剪贴板应用",
   "command.applyPending": "应用待定更改",
   "command.cancelPending": "取消待定更改",

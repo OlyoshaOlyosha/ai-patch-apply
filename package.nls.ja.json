@@ -11,7 +11,6 @@
   "config.patchHistory.off": "パッチ履歴を記録しません。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "BEFORE/AFTER コードブロックを含む AI の返答をコピーして Ctrl+Alt+V（または [クリップボードから適用](command:aiPatchApply.applyFromClipboard)）。各ファイルが diff タブで開くので、確認し、必要なら右側を編集して Ctrl+Alt+W で受け入れる。\n\nAI が正しい形式で返さないなら、先に [AI 用プロンプトをコピー](command:aiPatchApply.copyPrompt) してチャットに貼り付け。",
   "command.apply": "クリップボードから適用",
   "command.applyPending": "保留中の変更を適用",
   "command.cancelPending": "保留中の変更をキャンセル",

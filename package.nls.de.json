@@ -11,7 +11,6 @@
   "config.patchHistory.off": "Keinen Patch-Verlauf führen.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "Kopiere eine KI-Antwort mit BEFORE/AFTER-Codeblöcken und drücke Ctrl+Alt+V (oder [Aus der Zwischenablage anwenden](command:aiPatchApply.applyFromClipboard)). Jede Datei öffnet sich als Diff-Tab: prüfen, rechts bei Bedarf bearbeiten, mit Ctrl+Alt+W übernehmen.\n\nAntwortet die KI nicht im richtigen Format? [Prompt für die KI kopieren](command:aiPatchApply.copyPrompt) und zuerst in den Chat einfügen.",
   "command.apply": "Aus der Zwischenablage anwenden",
   "command.applyPending": "Ausstehende anwenden",
   "command.cancelPending": "Ausstehende verwerfen",
