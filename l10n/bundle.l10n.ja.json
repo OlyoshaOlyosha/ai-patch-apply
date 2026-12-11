@@ -7,6 +7,7 @@
   "$(error) {0} — report": "$(error) {0} — レポート",
   "Some edits failed. Click to copy the report for the AI.": "一部の編集を適用できませんでした。クリックで AI 用のレポートをコピーします。",
   "AI Patch: clipboard is empty": "AI Patch: クリップボードが空です",
+  "AI Patch: could not restore the pending review.": "AI Patch: 保留中の変更を復元できませんでした。",
   "AI Patch: this patch is already applied. Ctrl+Alt+Z to undo, or edit the clipboard.": "AI Patch: このパッチは既に適用されています。Ctrl+Alt+Z で元に戻すか、クリップボードを編集してください。",
   "Undo": "元に戻す",
   "AI Patch: no changes found": "AI Patch: 変更ブロックが見つかりません",

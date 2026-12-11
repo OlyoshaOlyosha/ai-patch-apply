@@ -90,7 +90,11 @@ export async function closeOldPreviews(): Promise<void> {
   // and would make tabGroups.close raise the native "unsaved changes"
   // prompt. Save them — the provider map already holds the latest text.
   for (const doc of vscode.workspace.textDocuments) {
-    if (doc.uri.scheme === MEMFS_SCHEME && doc.isDirty) void doc.save();
+    if (doc.uri.scheme === MEMFS_SCHEME && doc.isDirty) {
+      // Thenable has no .catch — a failed save only leaves the doc dirty,
+      // which the native close prompt already handles.
+      void Promise.resolve(doc.save()).catch(() => {});
+    }
   }
   if (toClose.length > 0) {
     await vscode.window.tabGroups.close(toClose, false);
@@ -111,7 +115,7 @@ export function getDirtyTargets(prepared: PreparedChange[]): string[] {
   return dirty;
 }
 
-export function syncPendingWithTabs(onChange: () => void): void {
+export function syncPendingWithTabs(): void {
   if (!pending || pending.length === 0) return;
   const openFiles = new Set<string>();
   for (const group of vscode.window.tabGroups.all) {
@@ -124,7 +128,9 @@ export function syncPendingWithTabs(onChange: () => void): void {
   const filtered = pending.filter((p) => openFiles.has(p.file));
   if (filtered.length !== pending.length) {
     pending = filtered;
-    onChange();
+    // fireChanged persists the review too: a closed tab must not come back
+    // after a reload.
+    fireChanged();
   }
 }
 
@@ -162,6 +168,8 @@ export const PERSIST_MAX_CHARS = 1_000_000;
 interface PersistedReview {
   initialCount: number;
   hash: string | null;
+  /** Workspace this review belongs to — globalState is shared by all of them. */
+  workspace?: string;
   changes: Array<{
     uri: string;
     file: string;
@@ -200,6 +208,7 @@ async function persistReview(
   const saved: PersistedReview = {
     initialCount: pendingInitialCount,
     hash: lastPendingHash,
+    workspace: workspaceScope,
     changes: pending.map((p) => ({
       uri: p.uri.toString(),
       file: p.file,
@@ -225,6 +234,12 @@ export async function restorePendingReview(
   const saved =
     persistedReview ?? context.globalState.get<PersistedReview>(PENDING_KEY);
   if (!saved || !saved.changes || saved.changes.length === 0) return 0;
+  // globalState is shared across workspaces and windows: a review saved in
+  // project A must not be restored (and applied) in project B. Reviews saved
+  // by an older version carry no workspace and restore as before.
+  if (saved.workspace !== undefined && saved.workspace !== workspaceScope) {
+    return 0;
+  }
 
   pending = saved.changes.map((c) => ({
     uri: vscode.Uri.parse(c.uri),
@@ -258,13 +273,15 @@ export async function restorePendingReview(
 // and decorations stay in sync. One hook, set once at activate.
 let onChanged: (() => void) | undefined;
 let reviewContext: vscode.ExtensionContext | undefined;
+let workspaceScope: string | undefined;
 
 export function setOnReviewChanged(cb: () => void): void {
   onChanged = cb;
 }
 
-export function setReviewContext(context: vscode.ExtensionContext): void {
+export function setReviewContext(context: vscode.ExtensionContext, scope: string): void {
   reviewContext = context;
+  workspaceScope = scope;
 }
 
 function fireChanged(): void {

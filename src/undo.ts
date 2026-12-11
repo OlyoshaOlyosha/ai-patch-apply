@@ -70,9 +70,19 @@ function getUndoStack(context: vscode.ExtensionContext): PatchSnapshot[] {
     if (raw.length > 0) {
       undoStackCache = raw;
     } else {
-      // Migration: a snapshot saved by a pre-stack version is still undoable.
-      const legacy = getStackRaw(context, LEGACY_SNAPSHOT_KEY);
-      undoStackCache = legacy.length > 0 ? legacy : [];
+      // Migration: a pre-stack version stored ONE snapshot as a plain object
+      // under the legacy key. Read it in that shape, then drop the key so a
+      // consumed undo is not resurrected on the next session.
+      const legacy = context.globalState.get<PatchSnapshot | PatchSnapshot[]>(
+        LEGACY_SNAPSHOT_KEY,
+      );
+      const migrated = !legacy
+        ? []
+        : (Array.isArray(legacy) ? legacy : [legacy]).filter(
+            (s) => Array.isArray(s.files) && s.files.length > 0,
+          );
+      if (legacy) void context.globalState.update(LEGACY_SNAPSHOT_KEY, undefined);
+      undoStackCache = migrated;
     }
   }
   return undoStackCache;

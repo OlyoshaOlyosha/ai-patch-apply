@@ -7,6 +7,7 @@
   "$(error) {0} — report": "$(error) {0} — 报告",
   "Some edits failed. Click to copy the report for the AI.": "部分编辑未应用。点击复制供 AI 使用的报告。",
   "AI Patch: clipboard is empty": "AI Patch：剪贴板为空",
+  "AI Patch: could not restore the pending review.": "AI Patch：无法恢复待处理的更改。",
   "AI Patch: this patch is already applied. Ctrl+Alt+Z to undo, or edit the clipboard.": "AI Patch：此补丁已应用。按 Ctrl+Alt+Z 撤销，或修改剪贴板。",
   "Undo": "撤销",
   "AI Patch: no changes found": "AI Patch：未找到任何更改块",

@@ -14,6 +14,7 @@ import {
   CharDiff,
   normalizePath,
   splitWorkspaceFolder,
+  pickRoot,
   preview,
   detectEol,
   normalizeEol,
@@ -89,9 +90,17 @@ export async function prepareChanges(
   const folders = vscode.workspace.workspaceFolders;
     if (!folders || folders.length === 0) {
       log('  no workspace folder open');
+      // Never drop the patch silently: every change goes to the failed
+      // report so the AI (and the user) sees why nothing was applied.
       return {
         prepared: [],
-        failed: [],
+        failed: changes.map((c) => ({
+          file: c.file,
+          before: c.before,
+          after: c.after,
+          reason: c.parseError ?? 'no workspace folder is open',
+          preview: preview(c.before),
+        })),
         alreadyApplied: 0,
         atomicRejections: [],
         matchedVia: {},
@@ -149,7 +158,8 @@ export async function prepareChanges(
   log('');
 
   for (const [file, fileChanges] of byFile) {
-    const existing = await resolveFile(file, projectRoot);
+    const resolveDiag: { reason?: string } = {};
+    const existing = await resolveFile(file, projectRoot, resolveDiag);
     const wantsNew = fileChanges.some((c) => c.func.toLowerCase() === '(new file)');
 
     log(`File: ${file}`);
@@ -259,7 +269,7 @@ export async function prepareChanges(
           file,
           before: c.before,
           after: c.after,
-          reason: 'file not found in workspace',
+          reason: resolveDiag.reason ?? 'file not found in workspace',
           preview: preview(c.before),
         });
       }
@@ -712,6 +722,7 @@ function delay(ms: number): Promise<void> {
 export async function resolveFile(
   file: string,
   preferredRoot?: vscode.Uri,
+  diag?: { reason?: string },
 ): Promise<vscode.Uri | undefined> {
   const folders = vscode.workspace.workspaceFolders ?? [];
   const { folder, rest } = splitWorkspaceFolder(
@@ -735,16 +746,26 @@ export async function resolveFile(
   if (folder) {
     const owner = folders.find((f) => f.name === folder)!;
     const uri = await tryStat(vscode.Uri.joinPath(owner.uri, rest), owner.uri);
-    if (uri) return uri;
+    if (!uri && diag) diag.reason = 'file not found in the named workspace folder';
+    return uri;
   }
 
-  const roots = preferredRoot ? [preferredRoot] : folders.map((f) => f.uri);
-  for (const root of roots) {
-    const uri = await tryStat(vscode.Uri.joinPath(root, rest), root);
-    if (uri) return uri;
+  // No prefix: try the preferred root first, then every other folder. The
+  // folder order must not decide the answer (the target used to have to sit
+  // first in the workspace) — only an actual file does.
+  const preferred = preferredRoot ?? folders[0]?.uri;
+  const roots = preferred
+    ? [preferred, ...folders.map((f) => f.uri).filter((u) => u.toString() !== preferred.toString())]
+    : folders.map((f) => f.uri);
+  const hits = await Promise.all(
+    roots.map((root) => tryStat(vscode.Uri.joinPath(root, rest), root)),
+  );
+  const choice = pickRoot(hits.map((h) => h !== undefined), 0);
+  if (choice === -2 && diag) {
+    diag.reason =
+      'file exists in several workspace folders — prefix the path with the folder name';
+  } else if (choice === -1 && diag) {
+    diag.reason = 'file not found in workspace';
   }
-  // Do not fall back to other folders when a preferred root is given: if the
-  // AI pointed to a file that should be in the project root but is not,
-  // resolving it elsewhere is almost always wrong.
-  return undefined;
+  return choice >= 0 ? hits[choice] : undefined;
 }

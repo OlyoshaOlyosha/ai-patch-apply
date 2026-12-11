@@ -7,6 +7,7 @@
   "$(error) {0} — report": "$(error) {0} — отчёт",
   "Some edits failed. Click to copy the report for the AI.": "Некоторые правки не применились. Нажмите, чтобы скопировать отчёт для ИИ.",
   "AI Patch: clipboard is empty": "AI Patch: буфер обмена пуст",
+  "AI Patch: could not restore the pending review.": "AI Patch: не удалось восстановить ожидающие изменения.",
   "AI Patch: this patch is already applied. Ctrl+Alt+Z to undo, or edit the clipboard.": "AI Patch: этот патч уже применён. Ctrl+Alt+Z — откатить, или отредактируйте буфер.",
   "Undo": "Откатить",
   "AI Patch: no changes found": "AI Patch: не найдено ни одного блока изменений",

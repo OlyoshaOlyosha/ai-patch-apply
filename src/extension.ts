@@ -74,6 +74,16 @@ let lastProjectRoot: vscode.Uri | undefined;
 const HISTORY_KEY = 'aiPatch.patchHistory';
 const FAILED_STATE_KEY = 'aiPatch.lastFailedState';
 
+// globalState is shared by every window and workspace of this profile, so
+// persisted review and failure state are tagged with the workspace they
+// belong to: project A's state must never surface in project B.
+function workspaceScope(): string {
+  return (
+    vscode.workspace.workspaceFile?.toString() ??
+    (vscode.workspace.workspaceFolders ?? []).map((f) => f.uri.toString()).join('|')
+  );
+}
+
 // One long-running command at a time: a second trigger while the first is
 // awaiting could apply the same patch twice (two undo snapshots, two saves).
 let busy = false;
@@ -167,6 +177,7 @@ async function saveFailedState(context: vscode.ExtensionContext): Promise<void> 
   await context.globalState.update(FAILED_STATE_KEY, {
     failed: failedStateCopy(),
     projectRoot: lastProjectRoot ? lastProjectRoot.fsPath : undefined,
+    workspace: workspaceScope(),
   });
 }
 
@@ -251,7 +262,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     if (pending && pending.length > 0) void decor?.setFromPrepared(pending);
     else decor?.clear();
   });
-  setReviewContext(context);
+  setReviewContext(context, workspaceScope());
 
   // Resume a review interrupted by a window reload: re-open the diff tabs
   // for the persisted pending changes. Also callable as a (hidden) command
@@ -288,11 +299,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   context.subscriptions.push(
     vscode.window.tabGroups.onDidChangeTabs(() => {
       if (isTabSyncSuppressed()) return;
-      syncPendingWithTabs(() => {
-        updateStatusBar();
-        const pending = getPending();
-        if (pending) void decor?.setFromPrepared(pending);
-      });
+      syncPendingWithTabs();
     }),
   );
 
@@ -667,7 +674,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   const cancelCmd = vscode.commands.registerCommand(
     'aiPatchApply.cancelPending',
-    async () => {
+    serialized(async () => {
       setTabSyncSuppressed(true);
       try {
         clearPending();
@@ -679,7 +686,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       decor?.clear();
       log('pending edits cancelled');
       vscode.window.showInformationMessage(t('AI Patch: pending edits cancelled'));
-    },
+    }),
   );
 
   const reportCmd = vscode.commands.registerCommand(
@@ -972,8 +979,18 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const savedState = context.globalState.get<{
     failed: Failed[];
     projectRoot?: string;
+    workspace?: string;
   }>(FAILED_STATE_KEY);
-  if (savedState && Array.isArray(savedState.failed) && savedState.failed.length > 0) {
+  // No workspace field → saved by an older version: restore as before.
+  const sameWorkspace =
+    savedState?.workspace === undefined ||
+    savedState.workspace === workspaceScope();
+  if (
+    savedState &&
+    sameWorkspace &&
+    Array.isArray(savedState.failed) &&
+    savedState.failed.length > 0
+  ) {
     lastFailed = savedState.failed;
     if (savedState.projectRoot) {
       lastProjectRoot = vscode.Uri.file(savedState.projectRoot);
@@ -983,6 +1000,14 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   }
 
   // Resume the pending review, if any (fires after the status bar exists).
-  await vscode.commands.executeCommand('aiPatchApply.restorePendingReview');
+  // A corrupted persisted review must not take activation down with it.
+  try {
+    await vscode.commands.executeCommand('aiPatchApply.restorePendingReview');
+  } catch (err) {
+    log(`ERROR restoring the pending review: ${err}`);
+    void vscode.window.showWarningMessage(
+      t('AI Patch: could not restore the pending review.'),
+    );
+  }
 }
 

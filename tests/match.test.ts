@@ -8,6 +8,7 @@ import {
   pathIsInside,
   normalizePath,
   splitWorkspaceFolder,
+  pickRoot,
   preview,
   detectEol,
   normalizeEol,
@@ -38,6 +39,25 @@ describe('splitWorkspaceFolder', () => {
       folder: 'A',
       rest: 'src/foo.ts',
     });
+  });
+});
+
+describe('pickRoot', () => {
+  it('prefers the preferred root when it has the file', () => {
+    expect(pickRoot([true, true], 0)).toBe(0);
+    expect(pickRoot([true, true], 1)).toBe(1);
+  });
+
+  it('falls back to the only other folder that has the file', () => {
+    expect(pickRoot([false, true, false], 0)).toBe(1);
+  });
+
+  it('refuses when several other folders have the file', () => {
+    expect(pickRoot([false, true, true], 0)).toBe(-2);
+  });
+
+  it('reports none when no folder has the file', () => {
+    expect(pickRoot([false, false], 0)).toBe(-1);
   });
 });
 

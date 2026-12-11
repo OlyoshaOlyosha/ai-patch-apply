@@ -98,6 +98,18 @@ export function splitWorkspaceFolder(
   return { rest: normalized };
 }
 
+// Multi-root resolution: a relative path without a folder prefix may exist in
+// several workspace folders. The preferred root (derived from the rest of the
+// patch) wins when it has the file; otherwise the file may live in exactly one
+// other folder. Returns the chosen index, -1 when nothing has it, -2 when
+// several folders do (the caller must refuse rather than guess).
+export function pickRoot(exists: boolean[], preferred: number): number {
+  if (exists[preferred]) return preferred;
+  const others = exists.flatMap((e, i) => (e && i !== preferred ? [i] : []));
+  if (others.length === 0) return -1;
+  return others.length === 1 ? others[0] : -2;
+}
+
 export function preview(s: string): string {
   const firstLine = s.split('\n').find((l) => l.trim().length > 0) ?? '';
   const trimmed = firstLine.trim();
