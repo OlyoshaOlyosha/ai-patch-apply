@@ -1,6 +1,12 @@
 # AI Patch Apply
 
+[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/OlyoshaOlyosha.ai-patch-apply?label=marketplace)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/OlyoshaOlyosha.ai-patch-apply)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
+[![License](https://img.shields.io/github/license/OlyoshaOlyosha/ai-patch-apply)](LICENSE)
+
 Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGPT, Claude, Gemini — any chat) containing structured `BEFORE` / `AFTER` code blocks, paste it in with one shortcut, and review every edit in VS Code's native diff view before accepting it.
+
+Requires VS Code 1.85 or newer.
 
 ![Reviewing AI edits in the AI Patch panel and a native diff tab](https://raw.githubusercontent.com/OlyoshaOlyosha/ai-patch-apply/main/docs/screenshots/overview.png)
 
@@ -20,9 +26,24 @@ If some edits could not be applied, the extension builds a failure report — th
 
 Re-running the same clipboard is harmless: edits whose `AFTER` is already in the file are skipped as already applied.
 
-## Troubleshooting
+## Privacy
+
+AI Patch runs entirely on your machine: no network calls, no telemetry, no data collection. Nothing about your code or usage leaves the extension. The only place your code can go is the AI chat you paste it into yourself.
+
+## Troubleshooting & FAQ
 
 Everything the extension does is logged to the output channel: **View → Output → AI Patch** (match strategy used per block, rejects with reasons, timing). When something applies unexpectedly — check there first, and attach the relevant lines to a bug report.
+
+### An edit did not apply: "BEFORE not found"
+
+The extension matches against what the editor shows, including unsaved changes. If the file has unsaved edits (a dot on its tab), the AI's `BEFORE` may no longer match. Save your edits or run **File → Revert File**, then apply again.
+
+### FAQ
+
+- **Does it send my code anywhere?** No. The extension makes no network calls and has no telemetry; the only destination is the AI chat you paste the failed report into.
+- **Which AI does it work with?** Any chat — ChatGPT, Claude, Gemini, Copilot, a local model. It only reads the clipboard text.
+- **Does it need an internet connection?** No.
+- **Is anything written before I agree?** No: edits open as diff tabs, and nothing touches the disk until you accept or Apply Pending.
 
 ## Make your AI emit the right format
 
@@ -48,6 +69,23 @@ The `Function:` part is optional. Two operational markers are supported:
 
 - `Function: `(new file)`` — creates the file; fails if it already exists.
 - `Function: ``(delete file)`` — deletes the file.
+
+For a new file (the path must not exist yet) only the `AFTER` block is needed:
+
+````
+**Location:** File: `src/config.ts` | Function: `(new file)`
+
+**AFTER:**
+```ts
+export const PORT = 3000;
+```
+````
+
+A deletion needs no code blocks at all:
+
+````
+**Location:** File: `src/legacy.ts` | Function: `(delete file)`
+````
 
 ## Commands
 
@@ -101,3 +139,5 @@ Open the folder in VS Code and press `F5`. A second window ("Extension Developme
 Run the unit tests with `npm test`. After changing UI strings, run `npm run check-l10n` to make sure every locale bundle is in sync. To run the live smoke test (real VS Code, 37 checks): `node scripts/verify-live.js` — the same test runs in CI on every push.
 
 Bug reports and contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the few rules the codebase lives by. Found a problem? [Open an issue](https://github.com/OlyoshaOlyosha/ai-patch-apply/issues) (there is a template; a clipboard sample makes it fixable in minutes).
+
+See [CHANGELOG.md](CHANGELOG.md) for the release history. Licensed under [MIT](LICENSE).
