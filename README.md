@@ -1,14 +1,14 @@
 # AI Patch Apply
 
-[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/OlyoshaOlyosha.ai-patch-apply?label=marketplace)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/OlyoshaOlyosha.ai-patch-apply)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
-[![License](https://img.shields.io/github/license/OlyoshaOlyosha/ai-patch-apply)](LICENSE)
-
 Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGPT, Claude, Gemini — any chat) containing structured `BEFORE` / `AFTER` code blocks, paste it in with one shortcut, and review every edit in VS Code's native diff view before accepting it.
 
-Requires VS Code 1.85 or newer.
-
 ![Reviewing AI edits in the AI Patch panel and a native diff tab](https://raw.githubusercontent.com/OlyoshaOlyosha/ai-patch-apply/main/docs/screenshots/overview.png)
+
+[![VS Marketplace](https://vsmarketplacebadges.dev/version-short/OlyoshaOlyosha.ai-patch-apply.svg)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/OlyoshaOlyosha.ai-patch-apply.svg)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
+[![License](https://img.shields.io/github/license/OlyoshaOlyosha/ai-patch-apply)](LICENSE)
+
+Requires VS Code 1.85 or newer.
 
 ## Usage
 
