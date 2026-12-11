@@ -11,7 +11,7 @@
   "config.patchHistory.off": "不保留补丁历史。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "### 从 AI 对话中应用代码\n\n**1.** 复制 AI 回复（必须包含 BEFORE/AFTER 代码块）。\n\n**2.** [从剪贴板应用](command:aiPatchApply.applyFromClipboard) — 或按 `Ctrl+Alt+V`。\n\n**3.** 逐个查看 diff 标签页，按 `Ctrl+Alt+W` 接受。\n\n---\n\nAI 回复的格式不对？先 [复制给 AI 的提示词](command:aiPatchApply.copyPrompt) 粘贴到对话中。\n\n修改没有应用？[复制失败报告](command:aiPatchApply.copyFailedReport) 会把原因发回给 AI。",
+  "welcome.start": "复制包含 BEFORE/AFTER 代码块的 AI 回复，然后按 Ctrl+Alt+V（或 [从剪贴板应用](command:aiPatchApply.applyFromClipboard)）。每个文件都会以 diff 标签页打开：查看、必要时编辑右侧，按 Ctrl+Alt+W 接受。\n\nAI 回复格式不对？先 [复制给 AI 的提示词](command:aiPatchApply.copyPrompt) 粘贴到对话中。",
   "command.apply": "从剪贴板应用",
   "command.applyPending": "应用待定更改",
   "command.cancelPending": "取消待定更改",
@@ -35,5 +35,6 @@
   "walkthrough.prompt.alt": "扩展期望的提示词模板",
   "walkthrough.failed.title": "重试未应用的修改",
   "walkthrough.failed.description": "把失败报告复制回对话，AI 会针对当前代码重试。",
-  "walkthrough.failed.alt": "包含原因和最接近匹配块的失败报告"
+  "walkthrough.failed.alt": "包含原因和最接近匹配块的失败报告",
+  "command.openPending": "打开 diff"
 }

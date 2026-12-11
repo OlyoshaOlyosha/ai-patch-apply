@@ -11,7 +11,7 @@
   "config.patchHistory.off": "No mantener un historial de parches.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "### Aplica código desde un chat de IA\n\n**1.** Copia la respuesta de la IA (debe contener bloques de código BEFORE/AFTER).\n\n**2.** [Aplicar desde el portapapeles](command:aiPatchApply.applyFromClipboard) — o pulsa `Ctrl+Alt+V`.\n\n**3.** Revisa cada pestaña de diff y acéptala con `Ctrl+Alt+W`.\n\n---\n\n¿La IA no responde en el formato correcto? [Copia el prompt para la IA](command:aiPatchApply.copyPrompt) y pégalo primero en el chat.\n\n¿Un cambio no se aplicó? [Copiar informe de fallos](command:aiPatchApply.copyFailedReport) envía el motivo de vuelta a la IA.",
+  "welcome.start": "Copia una respuesta de la IA con bloques de código BEFORE/AFTER y pulsa Ctrl+Alt+V (o [Aplicar desde el portapapeles](command:aiPatchApply.applyFromClipboard)). Cada archivo se abre como pestaña de diff: revísalo, edita el lado derecho si hace falta y acéptalo con Ctrl+Alt+W.\n\n¿La IA no responde en el formato correcto? [Copia el prompt para la IA](command:aiPatchApply.copyPrompt) y pégalo primero en el chat.",
   "command.apply": "Aplicar desde el portapapeles",
   "command.applyPending": "Aplicar pendientes",
   "command.cancelPending": "Cancelar pendientes",
@@ -35,5 +35,6 @@
   "walkthrough.prompt.alt": "La plantilla de prompt que espera la extensión",
   "walkthrough.failed.title": "Reintenta un cambio que no se aplicó",
   "walkthrough.failed.description": "Copia el informe de fallo de vuelta al chat y la IA reintentará con el código actual.",
-  "walkthrough.failed.alt": "Un informe de fallo con el motivo y el bloque más parecido"
+  "walkthrough.failed.alt": "Un informe de fallo con el motivo y el bloque más parecido",
+  "command.openPending": "Abrir diff"
 }

@@ -11,7 +11,7 @@
   "config.patchHistory.off": "Não manter histórico de patches.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "### Aplique código de um chat de IA\n\n**1.** Copie a resposta da IA (ela deve conter blocos de código BEFORE/AFTER).\n\n**2.** [Aplicar da área de transferência](command:aiPatchApply.applyFromClipboard) — ou pressione `Ctrl+Alt+V`.\n\n**3.** Revise cada aba de diff e aceite-a com `Ctrl+Alt+W`.\n\n---\n\nA IA não responde no formato certo? [Copiar o prompt para a IA](command:aiPatchApply.copyPrompt) e cole-o primeiro no chat.\n\nUma alteração não foi aplicada? [Copiar relatório de falhas](command:aiPatchApply.copyFailedReport) devolve o motivo para a IA.",
+  "welcome.start": "Copie uma resposta da IA com blocos de código BEFORE/AFTER e pressione Ctrl+Alt+V (ou [Aplicar da área de transferência](command:aiPatchApply.applyFromClipboard)). Cada arquivo abre como aba de diff: revise, edite o lado direito se precisar e aceite com Ctrl+Alt+W.\n\nA IA não responde no formato certo? [Copiar o prompt para a IA](command:aiPatchApply.copyPrompt) e cole-o primeiro no chat.",
   "command.apply": "Aplicar da área de transferência",
   "command.applyPending": "Aplicar alterações pendentes",
   "command.cancelPending": "Cancelar alterações pendentes",
@@ -35,5 +35,6 @@
   "walkthrough.prompt.alt": "O modelo de prompt que a extensão espera",
   "walkthrough.failed.title": "Tente de novo uma alteração que não foi aplicada",
   "walkthrough.failed.description": "Copie o relatório de falha de volta para o chat e a IA tenta de novo no código atual.",
-  "walkthrough.failed.alt": "Um relatório de falha com o motivo e o bloco mais parecido"
+  "walkthrough.failed.alt": "Um relatório de falha com o motivo e o bloco mais parecido",
+  "command.openPending": "Abrir diff"
 }

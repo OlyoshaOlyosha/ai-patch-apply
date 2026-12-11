@@ -11,7 +11,7 @@
   "config.patchHistory.off": "Ne pas conserver d’historique des correctifs.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "### Appliquer du code depuis un chat d'IA\n\n**1.** Copie la réponse de l'IA (elle doit contenir des blocs de code BEFORE/AFTER).\n\n**2.** [Appliquer depuis le presse-papiers](command:aiPatchApply.applyFromClipboard) — ou appuie sur `Ctrl+Alt+V`.\n\n**3.** Vérifie chaque onglet diff, puis accepte-le avec `Ctrl+Alt+W`.\n\n---\n\nL'IA ne répond pas au bon format ? [Copier le prompt pour l'IA](command:aiPatchApply.copyPrompt) et colle-le d'abord dans le chat.\n\nUne modification n'a pas été appliquée ? [Copier le rapport d'échec](command:aiPatchApply.copyFailedReport) renvoie la raison à l'IA.",
+  "welcome.start": "Copie une réponse de l'IA avec des blocs de code BEFORE/AFTER, puis appuie sur Ctrl+Alt+V (ou [Appliquer depuis le presse-papiers](command:aiPatchApply.applyFromClipboard)). Chaque fichier s'ouvre en onglet diff : vérifie, modifie la partie droite si besoin, accepte avec Ctrl+Alt+W.\n\nL'IA ne répond pas au bon format ? [Copie le prompt pour l'IA](command:aiPatchApply.copyPrompt) et colle-le d'abord dans le chat.",
   "command.apply": "Appliquer depuis le presse-papiers",
   "command.applyPending": "Appliquer les modifications en attente",
   "command.cancelPending": "Annuler les modifications en attente",
@@ -35,5 +35,6 @@
   "walkthrough.prompt.alt": "Le modèle de prompt attendu par l'extension",
   "walkthrough.failed.title": "Réessaie une modification non appliquée",
   "walkthrough.failed.description": "Recopie le rapport d'échec dans le chat et l'IA réessaiera sur le code actuel.",
-  "walkthrough.failed.alt": "Un rapport d'échec avec la raison et le bloc le plus proche"
+  "walkthrough.failed.alt": "Un rapport d'échec avec la raison et le bloc le plus proche",
+  "command.openPending": "Ouvrir le diff"
 }

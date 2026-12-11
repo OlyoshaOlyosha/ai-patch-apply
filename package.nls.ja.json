@@ -11,7 +11,7 @@
   "config.patchHistory.off": "パッチ履歴を記録しません。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "### AI チャットのコードを適用する\n\n**1.** AI の返答をコピー（BEFORE/AFTER コードブロックが必要）。\n\n**2.** [クリップボードから適用](command:aiPatchApply.applyFromClipboard) — または `Ctrl+Alt+V`。\n\n**3.** 各 diff タブを確認して `Ctrl+Alt+W` で受け入れる。\n\n---\n\nAI が正しい形式で返さない？ [AI 用プロンプトをコピー](command:aiPatchApply.copyPrompt) して先にチャットへ貼り付け。\n\n変更が適用されなかった？ [失敗レポートをコピー](command:aiPatchApply.copyFailedReport) で理由を AI に返せる。",
+  "welcome.start": "BEFORE/AFTER コードブロックを含む AI の返答をコピーして Ctrl+Alt+V（または [クリップボードから適用](command:aiPatchApply.applyFromClipboard)）。各ファイルが diff タブで開くので、確認し、必要なら右側を編集して Ctrl+Alt+W で受け入れる。\n\nAI が正しい形式で返さないなら、先に [AI 用プロンプトをコピー](command:aiPatchApply.copyPrompt) してチャットに貼り付け。",
   "command.apply": "クリップボードから適用",
   "command.applyPending": "保留中の変更を適用",
   "command.cancelPending": "保留中の変更をキャンセル",
@@ -35,5 +35,6 @@
   "walkthrough.prompt.alt": "拡張機能が期待するプロンプトテンプレート",
   "walkthrough.failed.title": "適用できなかった変更をやり直す",
   "walkthrough.failed.description": "失敗レポートをチャットに貼り戻すと、AI が現在のコードに対してやり直します。",
-  "walkthrough.failed.alt": "理由と最も近い一致ブロックを含む失敗レポート"
+  "walkthrough.failed.alt": "理由と最も近い一致ブロックを含む失敗レポート",
+  "command.openPending": "diff を開く"
 }

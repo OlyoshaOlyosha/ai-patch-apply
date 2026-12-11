@@ -11,7 +11,7 @@
   "config.patchHistory.off": "Do not keep a patch history.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "### Apply code from an AI chat\n\n**1.** Copy the AI reply (it must contain BEFORE/AFTER code blocks).\n\n**2.** [Apply from Clipboard](command:aiPatchApply.applyFromClipboard) — or press `Ctrl+Alt+V`.\n\n**3.** Review each diff tab, then accept it with `Ctrl+Alt+W`.\n\n---\n\nThe AI does not answer in the right format? [Copy Prompt for the AI](command:aiPatchApply.copyPrompt) and paste it into the chat first.\n\nAn edit did not apply? [Copy Failed Report](command:aiPatchApply.copyFailedReport) sends the reason back to the AI.",
+  "welcome.start": "Copy an AI reply with BEFORE/AFTER code blocks, then press Ctrl+Alt+V (or click [Apply from Clipboard](command:aiPatchApply.applyFromClipboard)). Each file opens as a diff tab: review it, edit the right side if needed, accept with Ctrl+Alt+W.\n\nIf the AI does not answer in the right format, [Copy Prompt for the AI](command:aiPatchApply.copyPrompt) and paste it into the chat first.",
   "command.apply": "Apply from Clipboard",
   "command.applyPending": "Apply Pending",
   "command.cancelPending": "Cancel Pending",
@@ -35,5 +35,6 @@
   "walkthrough.prompt.alt": "The prompt template the extension expects the AI to follow",
   "walkthrough.failed.title": "Retry an edit that did not apply",
   "walkthrough.failed.description": "Copy the failed report back into the chat and the AI retries against the current code.",
-  "walkthrough.failed.alt": "A failed report with the reason and the closest matching block"
+  "walkthrough.failed.alt": "A failed report with the reason and the closest matching block",
+  "command.openPending": "Open Diff"
 }
