@@ -754,7 +754,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   const undoCmd = vscode.commands.registerCommand(
     'aiPatchApply.undoLastPatch',
-    async () => {
+    serialized(async () => {
       const result = await undoLastPatch(context, log);
       if (!result) {
         vscode.window.showInformationMessage(t('AI Patch: nothing to undo'));
@@ -776,12 +776,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         .then((choice) => {
           if (choice === btnShowLog()) output.show();
         });
-    },
+    }),
   );
 
   const redoCmd = vscode.commands.registerCommand(
     'aiPatchApply.redoLastPatch',
-    async () => {
+    serialized(async () => {
       const result = await redoLastPatch(context, log);
       if (!result) {
         vscode.window.showInformationMessage(t('AI Patch: nothing to redo'));
@@ -803,7 +803,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         .then((choice) => {
           if (choice === btnShowLog()) output.show();
         });
-    },
+    }),
   );
 
   const acceptCurrentDiffCmd = vscode.commands.registerCommand(
