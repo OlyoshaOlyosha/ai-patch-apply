@@ -57,13 +57,13 @@
   "Will be deleted": "Sera supprimé",
   "Will be modified": "Sera modifié",
   "AI Patch": "AI Patch",
-  "Apply code from an AI chat reply": "Applique du code depuis une réponse d'IA",
-  "Copy the AI reply": "Copie la réponse de l'IA",
+  "Apply code from an AI chat reply": "Appliquez du code depuis une réponse d'IA",
+  "Copy the AI reply": "Copiez la réponse de l'IA",
   "It must contain BEFORE/AFTER code blocks.": "Elle doit contenir des blocs de code BEFORE/AFTER.",
-  "Apply it from the clipboard": "Applique-la depuis le presse-papiers",
+  "Apply it from the clipboard": "Appliquez-la depuis le presse-papiers",
   "Shortcut: Ctrl+Alt+V. Each file opens as a diff tab.": "Raccourci : Ctrl+Alt+V. Chaque fichier s'ouvre en onglet diff.",
-  "Review and accept": "Vérifie et accepte",
-  "The right side is editable. Accept with Ctrl+Alt+W.": "La partie droite est modifiable. Accepte avec Ctrl+Alt+W.",
+  "Review and accept": "Vérifiez et acceptez",
+  "The right side is editable. Accept with Ctrl+Alt+W.": "La partie droite est modifiable. Acceptez avec Ctrl+Alt+W.",
   "Apply from Clipboard": "Appliquer depuis le presse-papiers",
   "Pending changes": "Modifications en attente",
   "Apply Pending": "Appliquer les en attente",
@@ -74,5 +74,5 @@
   "Copy Failed Report": "Copier le rapport d'échec",
   "Show Log": "Afficher le journal",
   "Show Patch History": "Afficher l'historique des patchs",
-  "{0} failed edit(s) — copy the report for the AI.": "{0} modification(s) en échec — copie le rapport pour l'IA."
+  "{0} failed edit(s) — copy the report for the AI.": "{0} modification(s) en échec — copiez le rapport pour l'IA."
 }
