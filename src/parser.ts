@@ -13,6 +13,7 @@ const LOCATION_RE =
 
 export interface ParseOptions {
   afterMaxBytes?: number;
+  beforeMaxBytes?: number;
 }
 
 export function parseClipboard(
@@ -21,6 +22,7 @@ export function parseClipboard(
   options: ParseOptions = {},
 ): Change[] {
   const afterMaxBytes = options.afterMaxBytes ?? 20000;
+  const beforeMaxBytes = options.beforeMaxBytes ?? 20000;
   const markers: Array<{ file: string; func: string; index: number }> = [];
   let m: RegExpExecArray | null;
   LOCATION_RE.lastIndex = 0;
@@ -97,6 +99,12 @@ export function parseClipboard(
       }
       if (a.length > afterMaxBytes) {
         fail(`AFTER too large (${a.length} chars)`);
+        continue;
+      }
+      // Symmetric cap: matching is quadratic in the fragment size, so an
+      // unbounded BEFORE can freeze the extension host.
+      if (b.length > beforeMaxBytes) {
+        fail(`BEFORE too large (${b.length} chars)`);
         continue;
       }
       const cleanB = stripFiller(b);

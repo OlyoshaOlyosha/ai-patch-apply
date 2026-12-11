@@ -7,10 +7,16 @@
 // per-file accepts merge into it while it is still the top of the stack.
 import * as vscode from 'vscode';
 import { PreparedChange } from './applier';
+import { workspaceScope } from './workspace-scope';
 
 const UNDO_STACK_KEY = 'aiPatch.undoStack';
 const REDO_STACK_KEY = 'aiPatch.redoStack';
 const APPLIED_HASH_KEY = 'aiPatch.lastAppliedHash';
+// The already-applied guard belongs to one project: globalState is shared
+// across workspaces, so the key is scoped like the persisted review.
+function appliedHashKey(): string {
+  return `${APPLIED_HASH_KEY}:${workspaceScope()}`;
+}
 // Pre-stack versions stored one snapshot under this key — migrated on read.
 const LEGACY_SNAPSHOT_KEY = 'aiPatch.lastSnapshot';
 
@@ -135,7 +141,7 @@ export async function pushSnapshot(
 
 export function getAppliedHash(context: vscode.ExtensionContext): string | undefined {
   if (appliedHashCache === null) {
-    appliedHashCache = context.globalState.get<string>(APPLIED_HASH_KEY);
+    appliedHashCache = context.globalState.get<string>(appliedHashKey());
   }
   return appliedHashCache;
 }
@@ -149,12 +155,12 @@ export async function setAppliedHash(
   hash: string,
 ): Promise<void> {
   appliedHashCache = hash;
-  await context.globalState.update(APPLIED_HASH_KEY, hash);
+  await context.globalState.update(appliedHashKey(), hash);
 }
 
 async function clearAppliedHash(context: vscode.ExtensionContext): Promise<void> {
   appliedHashCache = undefined;
-  await context.globalState.update(APPLIED_HASH_KEY, undefined);
+  await context.globalState.update(appliedHashKey(), undefined);
 }
 
 export interface RestoreResult {

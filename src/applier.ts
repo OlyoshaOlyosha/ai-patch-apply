@@ -165,7 +165,7 @@ export async function prepareChanges(
     log(`File: ${file}`);
 
     if (wantsNew) {
-      const uri = resolveNewFilePath(file, projectRoot);
+      const uri = await resolveNewFilePath(file, projectRoot);
       // The boundary is the whole workspace, not the preferred root: a new
       // file may legitimately belong to another workspace folder.
       const insideWorkspace = (vscode.workspace.workspaceFolders ?? []).some(
@@ -657,7 +657,7 @@ async function ensureParentDir(fileUri: vscode.Uri): Promise<void> {
   }
 }
 
-function resolveNewFilePath(file: string, root: vscode.Uri): vscode.Uri {
+async function resolveNewFilePath(file: string, root: vscode.Uri): Promise<vscode.Uri> {
   const folders = vscode.workspace.workspaceFolders ?? [];
   const { folder, rest } = splitWorkspaceFolder(
     file,
@@ -667,6 +667,20 @@ function resolveNewFilePath(file: string, root: vscode.Uri): vscode.Uri {
   if (folder) {
     const owner = folders.find((f) => f.name === folder)!;
     return vscode.Uri.joinPath(owner.uri, rest);
+  }
+  // No file exists yet to identify the folder, so use the nearest existing
+  // parent directory: unique hit wins, the preferred root breaks ties.
+  const segments = rest.split('/');
+  const parentRel = segments.slice(0, -1).join('/');
+  if (parentRel) {
+    const roots = [
+      root,
+      ...folders.map((f) => f.uri).filter((u) => u.toString() !== root.toString()),
+    ];
+    const hits: boolean[] = [];
+    for (const r of roots) hits.push(await pathExists(vscode.Uri.joinPath(r, parentRel)));
+    const choice = pickRoot(hits, 0);
+    if (choice >= 0) return vscode.Uri.joinPath(roots[choice], rest);
   }
   return vscode.Uri.joinPath(root, rest);
 }

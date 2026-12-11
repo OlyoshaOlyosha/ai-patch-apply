@@ -36,6 +36,7 @@ import {
   wireEditableEdits,
 } from './review';
 import { MEMFS_SCHEME, PatchFileSystemProvider, makeEditableUri } from './preview-fs';
+import { workspaceScope } from './workspace-scope';
 import {
   pushSnapshot,
   getAppliedHash,
@@ -73,16 +74,6 @@ let lastProjectRoot: vscode.Uri | undefined;
 
 const HISTORY_KEY = 'aiPatch.patchHistory';
 const FAILED_STATE_KEY = 'aiPatch.lastFailedState';
-
-// globalState is shared by every window and workspace of this profile, so
-// persisted review and failure state are tagged with the workspace they
-// belong to: project A's state must never surface in project B.
-function workspaceScope(): string {
-  return (
-    vscode.workspace.workspaceFile?.toString() ??
-    (vscode.workspace.workspaceFolders ?? []).map((f) => f.uri.toString()).join('|')
-  );
-}
 
 // One long-running command at a time: a second trigger while the first is
 // awaiting could apply the same patch twice (two undo snapshots, two saves).
@@ -262,7 +253,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     if (pending && pending.length > 0) void decor?.setFromPrepared(pending);
     else decor?.clear();
   });
-  setReviewContext(context, workspaceScope());
+  setReviewContext(context);
 
   // Resume a review interrupted by a window reload: re-open the diff tabs
   // for the persisted pending changes. Also callable as a (hidden) command

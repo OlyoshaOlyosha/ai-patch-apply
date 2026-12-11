@@ -161,6 +161,27 @@ describe('parseClipboard', () => {
     expect(changes[0].parseError).toContain('too large');
   });
 
+  it('flags BEFORE larger than 20000 chars as parseError', () => {
+    const big = 'x'.repeat(20001);
+    const text = [
+      '**Location:** File: `a.py` | Function: `f`',
+      '',
+      '**BEFORE:**',
+      '```python',
+      big,
+      '```',
+      '',
+      '**AFTER:**',
+      '```python',
+      'new',
+      '```',
+    ].join('\n');
+
+    const changes = parseClipboard(text);
+    expect(changes).toHaveLength(1);
+    expect(changes[0].parseError).toContain('BEFORE too large');
+  });
+
   it('parses multiple changes in one message', () => {
     const text = [
       '**Location:** File: `a.py` | Function: `f`',

@@ -4,6 +4,7 @@
 import * as vscode from 'vscode';
 import { PreparedChange, LABEL_PREFIXES, previewPrepared } from './applier';
 import { MEMFS_SCHEME, clearEditable, makeEditableUri } from './preview-fs';
+import { workspaceScope } from './workspace-scope';
 
 const t = vscode.l10n.t;
 
@@ -208,7 +209,7 @@ async function persistReview(
   const saved: PersistedReview = {
     initialCount: pendingInitialCount,
     hash: lastPendingHash,
-    workspace: workspaceScope,
+    workspace: workspaceScope(),
     changes: pending.map((p) => ({
       uri: p.uri.toString(),
       file: p.file,
@@ -237,7 +238,7 @@ export async function restorePendingReview(
   // globalState is shared across workspaces and windows: a review saved in
   // project A must not be restored (and applied) in project B. Reviews saved
   // by an older version carry no workspace and restore as before.
-  if (saved.workspace !== undefined && saved.workspace !== workspaceScope) {
+  if (saved.workspace !== undefined && saved.workspace !== workspaceScope()) {
     return 0;
   }
 
@@ -273,15 +274,13 @@ export async function restorePendingReview(
 // and decorations stay in sync. One hook, set once at activate.
 let onChanged: (() => void) | undefined;
 let reviewContext: vscode.ExtensionContext | undefined;
-let workspaceScope: string | undefined;
 
 export function setOnReviewChanged(cb: () => void): void {
   onChanged = cb;
 }
 
-export function setReviewContext(context: vscode.ExtensionContext, scope: string): void {
+export function setReviewContext(context: vscode.ExtensionContext): void {
   reviewContext = context;
-  workspaceScope = scope;
 }
 
 function fireChanged(): void {

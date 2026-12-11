@@ -10,11 +10,11 @@ export function findUnclaimed(
   while (from <= text.length) {
     const idx = text.indexOf(needle, from);
     if (idx === -1) return -1;
-    const overlaps = claimed.some(
-      ([s, e]) => idx < e && idx + needle.length > s,
-    );
-    if (!overlaps) return idx;
-    from = idx + 1;
+    // Jump past the whole overlapping range: every start inside it overlaps
+    // too, so retrying idx + 1 would only rescan the same range (quadratic).
+    const hit = claimed.find(([s, e]) => idx < e && idx + needle.length > s);
+    if (!hit) return idx;
+    from = hit[1];
   }
   return -1;
 }
@@ -445,14 +445,14 @@ export function findUnclaimedCanonical(
     const idx = canonText.indexOf(canonNeedle, from);
     if (idx === -1) break;
 
-    const overlaps = claimed.some(
+    const hit = claimed.find(
       ([s, e]) => idx < e && idx + canonNeedle.length > s,
     );
-    if (!overlaps) {
+    from = hit ? hit[1] : idx + 1;
+    if (!hit) {
       if (found !== -1) return -1; // ambiguous
       found = idx;
     }
-    from = idx + 1;
   }
   return found;
 }
