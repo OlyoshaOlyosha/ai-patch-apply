@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "Повтори правку, которая не применилась",
   "walkthrough.failed.description": "Скопируй отчёт об ошибке обратно в чат, и ИИ повторит правку по актуальному коду.",
   "walkthrough.failed.alt": "Отчёт об ошибке с причиной и ближайшим совпавшим блоком",
-  "command.openPending": "Открыть diff"
+  "command.openPending": "Открыть diff",
+  "command.showLog": "Показать лог"
 }

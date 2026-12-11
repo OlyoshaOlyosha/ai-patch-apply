@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "適用できなかった変更をやり直す",
   "walkthrough.failed.description": "失敗レポートをチャットに貼り戻すと、AI が現在のコードに対してやり直します。",
   "walkthrough.failed.alt": "理由と最も近い一致ブロックを含む失敗レポート",
-  "command.openPending": "diff を開く"
+  "command.openPending": "diff を開く",
+  "command.showLog": "ログを表示"
 }

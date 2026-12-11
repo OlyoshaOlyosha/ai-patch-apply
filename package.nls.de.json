@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "Eine nicht angewendete Änderung wiederholen",
   "walkthrough.failed.description": "Fehlerbericht zurück in den Chat kopieren, dann wiederholt die KI die Änderung am aktuellen Code.",
   "walkthrough.failed.alt": "Fehlerbericht mit Grund und dem nächstgelegenen passenden Block",
-  "command.openPending": "Diff öffnen"
+  "command.openPending": "Diff öffnen",
+  "command.showLog": "Log anzeigen"
 }

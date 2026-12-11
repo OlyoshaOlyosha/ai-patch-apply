@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "重试未应用的修改",
   "walkthrough.failed.description": "把失败报告复制回对话，AI 会针对当前代码重试。",
   "walkthrough.failed.alt": "包含原因和最接近匹配块的失败报告",
-  "command.openPending": "打开 diff"
+  "command.openPending": "打开 diff",
+  "command.showLog": "查看日志"
 }

@@ -935,6 +935,15 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     },
   );
 
+  // The Output channel itself: we no longer auto-open it on activation
+  // (it stole focus at startup), so this command is the on-demand way in.
+  const showLogCmd = vscode.commands.registerCommand(
+    'aiPatchApply.showLog',
+    async () => {
+      output.show();
+    },
+  );
+
   context.subscriptions.push(
     previewCmd,
     applyCmd,
@@ -946,6 +955,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     redoCmd,
     acceptCurrentDiffCmd,
     openPendingCmd,
+    showLogCmd,
     showHistoryCmd,
   );
 

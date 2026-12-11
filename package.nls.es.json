@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "Reintenta un cambio que no se aplicó",
   "walkthrough.failed.description": "Copia el informe de fallo de vuelta al chat y la IA reintentará con el código actual.",
   "walkthrough.failed.alt": "Un informe de fallo con el motivo y el bloque más parecido",
-  "command.openPending": "Abrir diff"
+  "command.openPending": "Abrir diff",
+  "command.showLog": "Mostrar registro"
 }

@@ -81,6 +81,11 @@
         "command": "aiPatchApply.openPending",
         "title": "AI Patch: %command.openPending%",
         "icon": "$(go-to-file)"
+      },
+      {
+        "command": "aiPatchApply.showLog",
+        "title": "AI Patch: %command.showLog%",
+        "icon": "$(output)"
       }
     ],
     "menus": {
@@ -104,6 +109,11 @@
           "command": "aiPatchApply.showHistory",
           "when": "view == aiPatchApply.view",
           "group": "navigation@4"
+        },
+        {
+          "command": "aiPatchApply.showLog",
+          "when": "view == aiPatchApply.view",
+          "group": "navigation@5"
         },
         {
           "command": "aiPatchApply.applyPending",

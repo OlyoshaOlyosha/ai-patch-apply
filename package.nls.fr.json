@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "Réessaie une modification non appliquée",
   "walkthrough.failed.description": "Recopie le rapport d'échec dans le chat et l'IA réessaiera sur le code actuel.",
   "walkthrough.failed.alt": "Un rapport d'échec avec la raison et le bloc le plus proche",
-  "command.openPending": "Ouvrir le diff"
+  "command.openPending": "Ouvrir le diff",
+  "command.showLog": "Afficher le journal"
 }

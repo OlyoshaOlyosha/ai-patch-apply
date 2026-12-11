@@ -36,5 +36,6 @@
   "walkthrough.failed.title": "Retry an edit that did not apply",
   "walkthrough.failed.description": "Copy the failed report back into the chat and the AI retries against the current code.",
   "walkthrough.failed.alt": "A failed report with the reason and the closest matching block",
-  "command.openPending": "Open Diff"
+  "command.openPending": "Open Diff",
+  "command.showLog": "Show Log"
 }
