@@ -21,6 +21,7 @@ const ALLOWED_COMMANDS = new Set([
   'aiPatchApply.copyFailedReport',
   'aiPatchApply.showLog',
   'aiPatchApply.showHistory',
+  'aiPatchApply.openSettings',
   'aiPatchApply.applyPending',
   'aiPatchApply.cancelPending',
   'aiPatchApply.openPending',
@@ -160,6 +161,7 @@ ${this.body()}
     ${this.button(t('Copy Failed Report'), '⚑', 'aiPatchApply.copyFailedReport')}
     ${this.button(t('Show Log'), '⊟', 'aiPatchApply.showLog')}
     ${this.button(t('Show Patch History'), '↻', 'aiPatchApply.showHistory')}
+    ${this.button(t('Settings'), '⚙', 'aiPatchApply.openSettings')}
   </div>
   ${this.failedCount > 0 ? `<div class="failed">${esc(t('{0} failed edit(s) — copy the report for the AI.', this.failedCount))}</div>` : ''}
 </section>`);

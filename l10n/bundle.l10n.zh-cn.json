@@ -73,6 +73,7 @@
   "Helpful": "实用操作",
   "Copy Prompt for the AI": "复制给 AI 的提示词",
   "Copy Failed Report": "复制失败报告",
+  "Settings": "设置",
   "Show Log": "查看日志",
   "Show Patch History": "查看补丁历史",
   "{0} failed edit(s) — copy the report for the AI.": "{0} 处修改失败 — 请为 AI 复制报告。"

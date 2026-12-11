@@ -255,6 +255,11 @@
           "default": 20000,
           "description": "%config.afterMaxBytes%"
         },
+        "aiPatch.beforeMaxBytes": {
+          "type": "number",
+          "default": 20000,
+          "description": "%config.beforeMaxBytes%"
+        },
         "aiPatch.fuzzyMatch": {
           "type": "boolean",
           "default": true,

@@ -1,6 +1,7 @@
 {
   "config.title": "AI Patch Apply",
   "config.afterMaxBytes": "受け入れる AFTER ブロックの最大サイズ（文字数）。それを超えるブロックは解析時に拒否されます。",
+  "config.beforeMaxBytes": "受け入れる BEFORE ブロックの最大サイズ（文字数）。それを超えるブロックは解析時に拒否されます。",
   "config.fuzzyMatch": "BEFORE のファジーマッチング：タブとスペースの違いおよび行末 whitespace を無視します。",
   "config.pinDiffTabs": "diff タブをピン留めして相互に追い出されないようにします（VS Code プレビューモード）。",
   "config.focusFirstDiff": "プレビュー後に最後ではなく最初の diff タブにフォーカスします。",

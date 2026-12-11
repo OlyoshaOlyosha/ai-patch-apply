@@ -73,6 +73,7 @@
   "Helpful": "Полезное",
   "Copy Prompt for the AI": "Скопировать промпт для ИИ",
   "Copy Failed Report": "Скопировать отчёт об ошибках",
+  "Settings": "Настройки",
   "Show Log": "Показать лог",
   "Show Patch History": "Показать историю патчей",
   "{0} failed edit(s) — copy the report for the AI.": "Ошибок правок: {0} — скопируйте отчёт для ИИ."

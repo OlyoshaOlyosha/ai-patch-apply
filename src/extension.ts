@@ -338,6 +338,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         const cfg = vscode.workspace.getConfiguration('aiPatch');
         const changes = parseClipboard(text, log, {
           afterMaxBytes: cfg.get<number>('afterMaxBytes', 20000),
+          beforeMaxBytes: cfg.get<number>('beforeMaxBytes', 20000),
         });
         if (changes.length === 0) {
           log('no change blocks found');
@@ -949,6 +950,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     },
   );
 
+  const openSettingsCmd = vscode.commands.registerCommand(
+    'aiPatchApply.openSettings',
+    async () => {
+      await vscode.commands.executeCommand(
+        'workbench.action.openSettings',
+        '@ext:OlyoshaOlyosha.ai-patch-apply',
+      );
+    },
+  );
+
   context.subscriptions.push(
     previewCmd,
     applyCmd,
@@ -962,6 +973,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     openPendingCmd,
     showLogCmd,
     showHistoryCmd,
+    openSettingsCmd,
   );
 
   // The failure state from the previous session keeps the report button

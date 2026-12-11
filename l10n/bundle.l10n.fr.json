@@ -73,6 +73,7 @@
   "Helpful": "Utile",
   "Copy Prompt for the AI": "Copier le prompt pour l'IA",
   "Copy Failed Report": "Copier le rapport d'échec",
+  "Settings": "Paramètres",
   "Show Log": "Afficher le journal",
   "Show Patch History": "Afficher l'historique des patchs",
   "{0} failed edit(s) — copy the report for the AI.": "{0} modification(s) en échec — copiez le rapport pour l'IA."

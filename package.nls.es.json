@@ -1,6 +1,7 @@
 {
   "config.title": "AI Patch Apply",
   "config.afterMaxBytes": "Tamaño máximo aceptado del bloque AFTER, en caracteres. Los bloques mayores se rechazan al analizar.",
+  "config.beforeMaxBytes": "Tamaño máximo aceptado del bloque BEFORE, en caracteres. Los bloques mayores se rechazan al analizar.",
   "config.fuzzyMatch": "Coincidencia difusa de BEFORE: ignorar tabulaciones vs. espacios y espacios al final de línea.",
   "config.pinDiffTabs": "Fijar las pestañas de diff para que no se reemplacen entre sí (modo de vista previa de VS Code).",
   "config.focusFirstDiff": "Tras la vista previa, enfocar la primera pestaña de diff en lugar de la última.",
