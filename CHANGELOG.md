@@ -2,9 +2,12 @@
 
 ## 1.3.0 (2026-12-11)
 
-- The AI Patch view now teaches how to start: the empty state says to copy the AI reply and press `Ctrl+Alt+V`, and a welcome page explains the flow inside the view.
-- Actions in the view are ordered by the flow (apply → copy prompt → failed report) and renamed to say what they do ("Copy Prompt for the AI").
+- The Activity Bar panel is redesigned: a three-step guide, the pending file list and action buttons in a styled page that follows the theme, instead of a plain list of rows.
+- The view's actions moved to the usual VS Code places: toolbar icons, the overflow menu and a right-click menu on pending files.
+- The AI Patch log opens on demand from the panel (`Show Log`) instead of stealing focus at startup.
 - New getting-started walkthrough in VS Code's Welcome page: apply → review → prompt → failed report, with each step ticking off when you actually run it.
+- README shows a real screenshot of the review flow.
+- Russian, German, Spanish, French and Japanese UI strings use the formal address.
 
 ## 1.2.2 (2026-12-10)
 
