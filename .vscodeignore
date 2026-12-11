@@ -23,3 +23,5 @@ local/**
 .github/**
 scripts/**
 CONTRIBUTING.md
+# Screenshots are linked from README by absolute URL (GitHub), not shipped.
+docs/**

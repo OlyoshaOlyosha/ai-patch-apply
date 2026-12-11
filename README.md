@@ -2,6 +2,8 @@
 
 Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGPT, Claude, Gemini — any chat) containing structured `BEFORE` / `AFTER` code blocks, paste it in with one shortcut, and review every edit in VS Code's native diff view before accepting it.
 
+![Reviewing AI edits in the AI Patch panel and a native diff tab](https://raw.githubusercontent.com/OlyoshaOlyosha/ai-patch-apply/main/docs/screenshots/02-diff-review.png)
+
 ## Usage
 
 1. Copy the entire AI response to the clipboard.
@@ -12,7 +14,7 @@ Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGP
 
 Want to touch up the AI's code first? The right side of every diff is **editable** — your edits become what gets applied when you accept (or Apply Pending). The left side shows the current file and stays read-only.
 
-The **AI Patch** view in the Activity Bar (left sidebar) shows the files waiting in the diff tabs — click one to reopen its diff — plus quick access to every command. Its icon carries a badge with the number of pending files.
+The **AI Patch** panel in the Activity Bar (left sidebar) walks you through the flow: a short three-step guide, the files waiting in the diff tabs (click one to reopen its diff) and buttons for the main actions. A getting-started walkthrough is also available on VS Code's Welcome page.
 
 If some edits could not be applied, the extension builds a failure report — the exact reason, a diagnostic hint, and the current file content. Copy it back into the chat (`AI Patch: Copy Failed Report`) and the AI can retry against up-to-date code.
 
