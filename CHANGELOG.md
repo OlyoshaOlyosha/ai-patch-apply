@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0 (2026-12-11)
+
+- Multi-root workspaces: a path without a folder prefix is resolved by the file itself — the preferred folder first, then a unique match in another folder; an ambiguous path is refused with a clear reason instead of editing the first folder. `(new file)` targets infer their folder from the nearest existing parent, and the folder order no longer decides anything.
+- `BEFORE` blocks are capped like `AFTER` (20k chars by default) and the cap is configurable with `aiPatch.beforeMaxBytes`; matching is quadratic in fragment size, so this bounds the worst case.
+- New settings: `aiPatch.explorerBadges` hides the file-explorer badges, `aiPatch.persistPendingReview` keeps AI code out of VS Code's state storage.
+- The Activity Bar panel has a Settings button that opens this extension's settings.
+- Closing a diff tab now also updates the persisted review, so an excluded file no longer reappears after a reload.
+- The pending review, failure state and applied-patch hash are scoped per workspace: project A's state never surfaces in project B.
+- A legacy undo snapshot is migrated on upgrade instead of being silently discarded.
+- A failed review restore no longer breaks activation; cancel is serialized against apply; a preview auto-save failure is caught.
+- With no workspace folder open, every change is reported as failed instead of being dropped silently.
+- Matching skips claimed ranges instead of rescanning them, removing the quadratic worst case on overlapping fragments.
+
 ## 1.3.0 (2026-12-11)
 
 - The Activity Bar panel is redesigned: a three-step guide, the pending file list and action buttons in a styled page that follows the theme, instead of a plain list of rows.

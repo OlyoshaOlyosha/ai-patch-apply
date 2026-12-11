@@ -2,6 +2,8 @@
   "config.title": "AI Patch Apply",
   "config.afterMaxBytes": "Größter akzeptierter AFTER-Block in Zeichen. Größere Blöcke werden beim Parsen abgelehnt.",
   "config.beforeMaxBytes": "Größter akzeptierter BEFORE-Block in Zeichen. Größere Blöcke werden beim Parsen abgelehnt.",
+  "config.explorerBadges": "Ausstehende Änderungen im Explorer mit Symbolen (+ / ✎ / ✗) markieren.",
+  "config.persistPendingReview": "Die ausstehende Überarbeitung im lokalen Zustand speichern, damit sie ein Fenster-Neuladen überlebt. Ausschalten, um von der KI gelieferten Code aus dem Zustandsspeicher von VS Code herauszuhalten.",
   "config.fuzzyMatch": "Unscharfe Zuordnung von BEFORE: Tabs vs. Leerzeichen und nachgestellte Leerzeichen ignorieren.",
   "config.pinDiffTabs": "Diff-Tabs anheften, damit sie sich nicht gegenseitig verdrängen (VS Code-Vorschaumodus).",
   "config.focusFirstDiff": "Nach der Vorschau zum ersten Diff-Tab statt zum letzten springen.",

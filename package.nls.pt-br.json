@@ -2,6 +2,8 @@
   "config.title": "AI Patch Apply",
   "config.afterMaxBytes": "Tamanho máximo aceito do bloco AFTER, em caracteres. Blocos maiores são rejeitados na análise.",
   "config.beforeMaxBytes": "Tamanho máximo aceito do bloco BEFORE, em caracteres. Blocos maiores são rejeitados na análise.",
+  "config.explorerBadges": "Mostrar selos de alterações pendentes (+ / ✎ / ✗) no explorador.",
+  "config.persistPendingReview": "Manter a revisão pendente no estado local para sobreviver a uma recarga da janela. Desative para manter o código da IA fora do armazenamento de estado do VS Code.",
   "config.fuzzyMatch": "Correspondência difusa de BEFORE: ignorar tabs vs. espaços e espaços no fim da linha.",
   "config.pinDiffTabs": "Fixar as abas de diff para que não substituam umas às outras (modo de preview do VS Code).",
   "config.focusFirstDiff": "Após o preview, focar a primeira aba de diff em vez da última.",

@@ -2,7 +2,7 @@
   "name": "ai-patch-apply",
   "displayName": "AI Patch Apply",
   "description": "Apply AI code changes from your chat — paste a reply with BEFORE/AFTER blocks, review each edit in a native diff, accept or reject. Works with ChatGPT, Claude, Gemini and any other chat.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "publisher": "OlyoshaOlyosha",
   "keywords": [
     "ai",
@@ -259,6 +259,16 @@
           "type": "number",
           "default": 20000,
           "description": "%config.beforeMaxBytes%"
+        },
+        "aiPatch.explorerBadges": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.explorerBadges%"
+        },
+        "aiPatch.persistPendingReview": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.persistPendingReview%"
         },
         "aiPatch.fuzzyMatch": {
           "type": "boolean",

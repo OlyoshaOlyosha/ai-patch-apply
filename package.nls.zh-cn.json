@@ -2,6 +2,8 @@
   "config.title": "AI Patch Apply",
   "config.afterMaxBytes": "可接受的 AFTER 代码块最大长度（字符数）。超出的块在解析时被拒绝。",
   "config.beforeMaxBytes": "可接受的 BEFORE 代码块最大长度（字符数）。超出的块在解析时被拒绝。",
+  "config.explorerBadges": "在资源管理器中显示待处理更改的徽章（+ / ✎ / ✗）。",
+  "config.persistPendingReview": "将待处理的审阅保存在本地状态中，使其在窗口重新加载后仍然存在。关闭此项可使 AI 提供的代码不进入 VS Code 的状态存储。",
   "config.fuzzyMatch": "BEFORE 模糊匹配：忽略制表符与空格的差异以及行尾空白。",
   "config.pinDiffTabs": "固定 diff 标签页，避免互相挤掉（VS Code 预览模式）。",
   "config.focusFirstDiff": "预览后聚焦第一个 diff 标签页，而不是最后一个。",

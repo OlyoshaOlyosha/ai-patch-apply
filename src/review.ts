@@ -191,9 +191,22 @@ function reviewBytes(changes: PreparedChange[]): number {
 // real globalState is read.
 let persistedReview: PersistedReview | undefined;
 
+// The review carries AI-provided code, so it is only written to VS Code's
+// state storage while the user allows it.
+function persistEnabled(): boolean {
+  return vscode.workspace
+    .getConfiguration('aiPatch')
+    .get<boolean>('persistPendingReview', true);
+}
+
 async function persistReview(
   context: vscode.ExtensionContext,
 ): Promise<void> {
+  if (!persistEnabled()) {
+    persistedReview = undefined;
+    await context.globalState.update(PENDING_KEY, undefined);
+    return;
+  }
   if (!pending || pending.length === 0) {
     persistedReview = undefined;
     await context.globalState.update(PENDING_KEY, undefined);
@@ -232,6 +245,14 @@ export async function restorePendingReview(
   context: vscode.ExtensionContext,
   options: { pinTabs: boolean; focusFirst: boolean },
 ): Promise<number> {
+  if (!persistEnabled()) {
+    // Honour a switch-off immediately: drop anything saved earlier.
+    persistedReview = undefined;
+    if (context.globalState.get(PENDING_KEY) !== undefined) {
+      await context.globalState.update(PENDING_KEY, undefined);
+    }
+    return 0;
+  }
   const saved =
     persistedReview ?? context.globalState.get<PersistedReview>(PENDING_KEY);
   if (!saved || !saved.changes || saved.changes.length === 0) return 0;

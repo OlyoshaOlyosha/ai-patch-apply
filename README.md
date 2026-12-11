@@ -30,6 +30,8 @@ Re-running the same clipboard is harmless: edits whose `AFTER` is already in the
 
 AI Patch runs entirely on your machine: no network calls, no telemetry, no data collection. Nothing about your code or usage leaves the extension. The only place your code can go is the AI chat you paste it into yourself.
 
+The pending review is kept in VS Code's local state storage so it survives a window reload. If you would rather not have AI-provided code stored there, set `aiPatch.persistPendingReview` to `false`.
+
 ## Troubleshooting & FAQ
 
 Everything the extension does is logged to the output channel: **View → Output → AI Patch** (match strategy used per block, rejects with reasons, timing). When something applies unexpectedly — check there first, and attach the relevant lines to a bug report.
@@ -111,6 +113,9 @@ Every apply attempt is journaled locally. Failed edits are kept with truncated `
 | Setting | Default | Meaning |
 |---|---|---|
 | `aiPatch.afterMaxBytes` | `20000` | Largest accepted `AFTER` block, in characters. |
+| `aiPatch.beforeMaxBytes` | `20000` | Largest accepted `BEFORE` block, in characters. |
+| `aiPatch.explorerBadges` | `true` | Show pending-edit badges (+ / ✎ / ✗) in the file explorer. |
+| `aiPatch.persistPendingReview` | `true` | Keep the pending review across window reloads. Turn off to keep AI code out of VS Code's state storage. |
 | `aiPatch.fuzzyMatch` | `true` | Ignore tabs vs spaces and trailing whitespace when matching `BEFORE`. |
 | `aiPatch.pinDiffTabs` | `true` | Pin diff tabs so they do not replace each other. |
 | `aiPatch.focusFirstDiff` | `true` | Focus the first diff tab after preview. |

@@ -42,6 +42,13 @@ export class PatchDecorationProvider implements vscode.FileDecorationProvider {
   }
 
   provideFileDecoration(uri: vscode.Uri): vscode.FileDecoration | undefined {
+    if (
+      !vscode.workspace
+        .getConfiguration('aiPatch')
+        .get<boolean>('explorerBadges', true)
+    ) {
+      return undefined;
+    }
     const s = this.state.get(uri.toString());
     if (!s) return undefined;
     if (s === 'new') {

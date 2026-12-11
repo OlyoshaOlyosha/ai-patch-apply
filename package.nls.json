@@ -2,6 +2,8 @@
   "config.title": "AI Patch Apply",
   "config.afterMaxBytes": "Largest accepted AFTER block, in characters. Bigger blocks are rejected at parse time.",
   "config.beforeMaxBytes": "Largest accepted BEFORE block, in characters. Bigger blocks are rejected at parse time.",
+  "config.explorerBadges": "Show pending-edit badges (+ / ✎ / ✗) in the file explorer.",
+  "config.persistPendingReview": "Keep the pending review in local state so it survives a window reload. Turn off to keep AI-provided code out of VS Code's state storage.",
   "config.fuzzyMatch": "Ignore tabs vs spaces and trailing whitespace when matching BEFORE.",
   "config.pinDiffTabs": "Pin diff tabs so they do not replace each other (VS Code preview mode).",
   "config.focusFirstDiff": "Focus the first diff tab instead of the last after preview.",
