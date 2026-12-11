@@ -11,7 +11,7 @@
   "config.patchHistory.off": "No mantener un historial de parches.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "AI Patch aplica cambios de código de una respuesta de IA a tus archivos.\n\n1. Copia la respuesta de la IA (debe contener bloques de código BEFORE/AFTER).\n2. Pulsa Ctrl+Alt+V o [Aplicar desde el portapapeles](command:aiPatchApply.applyFromClipboard).\n3. Revisa cada pestaña de diff y acéptala con Ctrl+Alt+W.\n\n¿No sabes si la IA responderá en el formato correcto? [Copia el prompt](command:aiPatchApply.copyPrompt) y pégalo antes en el chat.",
+  "welcome.start": "### Aplica código desde un chat de IA\n\n**1.** Copia la respuesta de la IA (debe contener bloques de código BEFORE/AFTER).\n\n**2.** [Aplicar desde el portapapeles](command:aiPatchApply.applyFromClipboard) — o pulsa `Ctrl+Alt+V`.\n\n**3.** Revisa cada pestaña de diff y acéptala con `Ctrl+Alt+W`.\n\n---\n\n¿La IA no responde en el formato correcto? [Copia el prompt para la IA](command:aiPatchApply.copyPrompt) y pégalo primero en el chat.\n\n¿Un cambio no se aplicó? [Copiar informe de fallos](command:aiPatchApply.copyFailedReport) envía el motivo de vuelta a la IA.",
   "command.apply": "Aplicar desde el portapapeles",
   "command.applyPending": "Aplicar pendientes",
   "command.cancelPending": "Cancelar pendientes",

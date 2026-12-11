@@ -50,20 +50,13 @@
   "New file": "新規ファイル",
   "Deleted": "削除",
   "Pending changes ({0})": "保留中の変更 ({0})",
-  "Pending changes": "保留中の変更",
-  "Actions": "アクション",
   "Click to open diff": "クリックして差分を開く",
   "Open diff": "差分を開く",
   "{0} pending edits": "保留中の変更: {0}",
   "Some edits failed — copy the report for the AI.": "一部の編集が失敗しました。AI 用のレポートをコピーしてください。",
-  "Apply from Clipboard": "クリップボードから適用",
-  "Copy Failed Report": "失敗レポートをコピー",
   "AI Patch: review restored — {0} pending file(s).": "AI Patch: レビューを復元しました — 保留中のファイル {0} 個。",
   "AI Patch: {0}": "AI Patch: {0}",
   "Will create new file here": "ここに新しいファイルが作成されます",
   "Will be deleted": "削除されます",
-  "Will be modified": "変更されます",
-  "Copy an AI reply, then press Ctrl+Alt+V": "AI の返答をコピーして Ctrl+Alt+V を押す",
-  "Each edit opens as a diff you can review, edit and accept.": "各変更は diff で開き、確認・編集・受け入れできます。",
-  "Copy Prompt for the AI": "AI 用プロンプトをコピー"
+  "Will be modified": "変更されます"
 }

@@ -50,20 +50,13 @@
   "New file": "Nouveau fichier",
   "Deleted": "Supprimé",
   "Pending changes ({0})": "Modifications en attente ({0})",
-  "Pending changes": "Modifications en attente",
-  "Actions": "Actions",
   "Click to open diff": "Cliquez pour ouvrir le diff",
   "Open diff": "Ouvrir le diff",
   "{0} pending edits": "{0} modifications en attente",
   "Some edits failed — copy the report for the AI.": "Certaines modifications ont échoué — copiez le rapport pour l'IA.",
-  "Apply from Clipboard": "Appliquer depuis le presse-papiers",
-  "Copy Failed Report": "Copier le rapport d'erreurs",
   "AI Patch: review restored — {0} pending file(s).": "AI Patch : revue restaurée — {0} fichier(s) en attente.",
   "AI Patch: {0}": "AI Patch : {0}",
   "Will create new file here": "Un nouveau fichier sera créé ici",
   "Will be deleted": "Sera supprimé",
-  "Will be modified": "Sera modifié",
-  "Copy an AI reply, then press Ctrl+Alt+V": "Copie la réponse de l'IA, puis appuie sur Ctrl+Alt+V",
-  "Each edit opens as a diff you can review, edit and accept.": "Chaque modification s'ouvre en diff : vérifie, modifie, accepte.",
-  "Copy Prompt for the AI": "Copier le prompt pour l'IA"
+  "Will be modified": "Sera modifié"
 }

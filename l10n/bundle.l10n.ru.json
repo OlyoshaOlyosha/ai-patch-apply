@@ -50,20 +50,13 @@
   "New file": "Новый файл",
   "Deleted": "Удаление",
   "Pending changes ({0})": "Ожидающие изменения ({0})",
-  "Pending changes": "Ожидающие изменения",
-  "Actions": "Действия",
   "Click to open diff": "Нажмите, чтобы открыть diff",
   "Open diff": "Открыть diff",
   "{0} pending edits": "Правок в ожидании: {0}",
   "Some edits failed — copy the report for the AI.": "Часть правок не применилась — скопируйте отчёт для ИИ.",
-  "Apply from Clipboard": "Применить из буфера обмена",
-  "Copy Failed Report": "Скопировать отчёт об ошибках",
   "AI Patch: review restored — {0} pending file(s).": "AI Patch: ревью восстановлено — файлов в ожидании: {0}.",
   "AI Patch: {0}": "AI Patch: {0}",
   "Will create new file here": "Здесь будет создан новый файл",
   "Will be deleted": "Будет удалён",
-  "Will be modified": "Будет изменён",
-  "Copy an AI reply, then press Ctrl+Alt+V": "Скопируй ответ ИИ, затем нажми Ctrl+Alt+V",
-  "Each edit opens as a diff you can review, edit and accept.": "Каждая правка откроется как diff: проверь, поправь, прими.",
-  "Copy Prompt for the AI": "Скопировать промпт для ИИ"
+  "Will be modified": "Будет изменён"
 }

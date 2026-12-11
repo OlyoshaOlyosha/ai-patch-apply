@@ -11,7 +11,7 @@
   "config.patchHistory.off": "不保留补丁历史。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "AI Patch 将 AI 对话回复中的代码修改应用到你的文件。\n\n1. 复制 AI 的回复（必须包含 BEFORE/AFTER 代码块）。\n2. 按 Ctrl+Alt+V 或 [从剪贴板应用](command:aiPatchApply.applyFromClipboard)。\n3. 逐个查看 diff 标签页，按 Ctrl+Alt+W 接受。\n\n不确定 AI 会按正确格式回复？先 [复制提示词](command:aiPatchApply.copyPrompt) 粘贴到对话中。",
+  "welcome.start": "### 从 AI 对话中应用代码\n\n**1.** 复制 AI 回复（必须包含 BEFORE/AFTER 代码块）。\n\n**2.** [从剪贴板应用](command:aiPatchApply.applyFromClipboard) — 或按 `Ctrl+Alt+V`。\n\n**3.** 逐个查看 diff 标签页，按 `Ctrl+Alt+W` 接受。\n\n---\n\nAI 回复的格式不对？先 [复制给 AI 的提示词](command:aiPatchApply.copyPrompt) 粘贴到对话中。\n\n修改没有应用？[复制失败报告](command:aiPatchApply.copyFailedReport) 会把原因发回给 AI。",
   "command.apply": "从剪贴板应用",
   "command.applyPending": "应用待定更改",
   "command.cancelPending": "取消待定更改",

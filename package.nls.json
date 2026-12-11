@@ -11,7 +11,7 @@
   "config.patchHistory.off": "Do not keep a patch history.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "AI Patch applies code changes from an AI chat reply to your files.\n\n1. Copy the AI reply (it must contain BEFORE/AFTER code blocks).\n2. Press Ctrl+Alt+V or [Apply from Clipboard](command:aiPatchApply.applyFromClipboard).\n3. Review each diff tab, then accept with Ctrl+Alt+W.\n\nNot sure the AI will answer in the right format? [Copy Prompt for the AI](command:aiPatchApply.copyPrompt) and paste it into the chat first.",
+  "welcome.start": "### Apply code from an AI chat\n\n**1.** Copy the AI reply (it must contain BEFORE/AFTER code blocks).\n\n**2.** [Apply from Clipboard](command:aiPatchApply.applyFromClipboard) — or press `Ctrl+Alt+V`.\n\n**3.** Review each diff tab, then accept it with `Ctrl+Alt+W`.\n\n---\n\nThe AI does not answer in the right format? [Copy Prompt for the AI](command:aiPatchApply.copyPrompt) and paste it into the chat first.\n\nAn edit did not apply? [Copy Failed Report](command:aiPatchApply.copyFailedReport) sends the reason back to the AI.",
   "command.apply": "Apply from Clipboard",
   "command.applyPending": "Apply Pending",
   "command.cancelPending": "Cancel Pending",

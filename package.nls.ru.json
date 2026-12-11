@@ -11,7 +11,7 @@
   "config.patchHistory.off": "Не вести журнал патчей.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
-  "welcome.start": "AI Patch применяет изменения кода из ответа ИИ к твоим файлам.\n\n1. Скопируй ответ ИИ (в нём должны быть блоки BEFORE/AFTER).\n2. Нажми Ctrl+Alt+V или [Применить из буфера](command:aiPatchApply.applyFromClipboard).\n3. Проверь каждую вкладку diff и прими её через Ctrl+Alt+W.\n\nНе уверен, что ИИ ответит в нужном формате? Сначала [Скопируй промпт](command:aiPatchApply.copyPrompt) и вставь его в чат.",
+  "welcome.start": "### Применяй код из чата с ИИ\n\n**1.** Скопируй ответ ИИ (в нём должны быть блоки BEFORE/AFTER).\n\n**2.** [Применить из буфера обмена](command:aiPatchApply.applyFromClipboard) — или нажми `Ctrl+Alt+V`.\n\n**3.** Проверь каждую вкладку diff и прими её через `Ctrl+Alt+W`.\n\n---\n\nИИ отвечает не в том формате? [Скопируй промпт для ИИ](command:aiPatchApply.copyPrompt) и вставь его в чат первым.\n\nПравка не применилась? [Скопировать отчёт об ошибках](command:aiPatchApply.copyFailedReport) отправит причину обратно ИИ.",
   "command.apply": "Применить из буфера обмена",
   "command.applyPending": "Применить отложенные",
   "command.cancelPending": "Отменить отложенные",
