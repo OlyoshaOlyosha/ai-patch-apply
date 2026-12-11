@@ -268,10 +268,10 @@ export function setReviewContext(context: vscode.ExtensionContext): void {
 }
 
 function fireChanged(): void {
-  onChanged?.();
-  // Persist after every lifecycle change; cleared state also clears the
-  // stored review. No-op when persistence is not wired up (tests).
+  // Persist first: the UI callback can throw (e.g. a disposed webview), and a
+  // throw must not leave the stored review out of sync with in-memory state.
   if (reviewContext) void persistReview(reviewContext);
+  onChanged?.();
 }
 
 export function setPending(prepared: PreparedChange[], initialCount: number, hash: string | null): void {
