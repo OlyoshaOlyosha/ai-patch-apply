@@ -52,17 +52,18 @@
   "Pending changes ({0})": "Cambios pendientes ({0})",
   "Pending changes": "Cambios pendientes",
   "Actions": "Acciones",
-  "No pending edits": "No hay cambios pendientes",
   "Click to open diff": "Haz clic para abrir el diff",
   "Open diff": "Abrir diff",
   "{0} pending edits": "{0} cambios pendientes",
   "Some edits failed — copy the report for the AI.": "Algunos cambios fallaron: copia el informe para la IA.",
   "Apply from Clipboard": "Aplicar desde el portapapeles",
-  "Copy Prompt": "Copiar el prompt",
   "Copy Failed Report": "Copiar el informe de errores",
   "AI Patch: review restored — {0} pending file(s).": "AI Patch: revisión restaurada — {0} archivo(s) pendiente(s).",
   "AI Patch: {0}": "AI Patch: {0}",
   "Will create new file here": "Se creará un archivo nuevo aquí",
   "Will be deleted": "Se eliminará",
-  "Will be modified": "Se modificará"
+  "Will be modified": "Se modificará",
+  "Copy an AI reply, then press Ctrl+Alt+V": "Copia la respuesta de la IA y pulsa Ctrl+Alt+V",
+  "Each edit opens as a diff you can review, edit and accept.": "Cada cambio se abre como un diff: revísalo, edítalo y acéptalo.",
+  "Copy Prompt for the AI": "Copiar el prompt para la IA"
 }

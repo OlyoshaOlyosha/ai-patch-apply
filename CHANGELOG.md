@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-12-11)
+
+- The AI Patch view now teaches how to start: the empty state says to copy the AI reply and press `Ctrl+Alt+V`, and a welcome page explains the flow inside the view.
+- Actions in the view are ordered by the flow (apply → copy prompt → failed report) and renamed to say what they do ("Copy Prompt for the AI").
+- New getting-started walkthrough in VS Code's Welcome page: apply → review → prompt → failed report, with each step ticking off when you actually run it.
+
 ## 1.2.2 (2026-12-10)
 
 - A second `categories` block no longer hides `Programming Languages` from the Marketplace listing.

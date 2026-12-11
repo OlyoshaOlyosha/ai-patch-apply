@@ -11,6 +11,7 @@
   "config.patchHistory.off": "Keinen Patch-Verlauf führen.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
+  "welcome.start": "AI Patch überträgt Codeänderungen aus einer KI-Antwort in deine Dateien.\n\n1. Kopiere die KI-Antwort (sie muss BEFORE/AFTER-Codeblöcke enthalten).\n2. Drücke Ctrl+Alt+V oder [Aus der Zwischenablage anwenden](command:aiPatchApply.applyFromClipboard).\n3. Prüfe jeden Diff-Tab und übernimm ihn mit Ctrl+Alt+W.\n\nNicht sicher, ob die KI im richtigen Format antwortet? [Prompt kopieren](command:aiPatchApply.copyPrompt) und zuerst in den Chat einfügen.",
   "command.apply": "Aus der Zwischenablage anwenden",
   "command.applyPending": "Ausstehende anwenden",
   "command.cancelPending": "Ausstehende verwerfen",
@@ -20,5 +21,19 @@
   "command.clearFailedReport": "Fehlerliste leeren",
   "command.acceptDiff": "Aktuellen Diff übernehmen und zum nächsten wechseln",
   "command.copyPrompt": "Prompt kopieren",
-  "command.showHistory": "Patch-Verlauf anzeigen"
+  "command.showHistory": "Patch-Verlauf anzeigen",
+  "walkthrough.title": "Erste Schritte mit AI Patch Apply",
+  "walkthrough.description": "Von der KI-Antwort bis zu geprüften Änderungen auf der Festplatte in vier Schritten.",
+  "walkthrough.apply.title": "KI-Antwort aus der Zwischenablage anwenden",
+  "walkthrough.apply.description": "KI-Antwort kopieren, dann den Befehl ausführen. Jede Datei öffnet sich als Diff.",
+  "walkthrough.apply.alt": "Beispiel einer KI-Antwort mit BEFORE- und AFTER-Codeblöcken",
+  "walkthrough.review.title": "Jeden Diff prüfen und übernehmen",
+  "walkthrough.review.description": "Die rechte Seite ist editierbar. Übernehmen mit Ctrl+Alt+W, Tab schließen zum Ausschließen.",
+  "walkthrough.review.alt": "Nativer Diff-Tab mit der KI-Änderung rechts",
+  "walkthrough.prompt.title": "Die KI im richtigen Format antworten lassen",
+  "walkthrough.prompt.description": "Kopierten Prompt in jeden KI-Chat einfügen, damit sie mit BEFORE/AFTER-Blöcken antwortet.",
+  "walkthrough.prompt.alt": "Prompt-Vorlage, die die Erweiterung erwartet",
+  "walkthrough.failed.title": "Eine nicht angewendete Änderung wiederholen",
+  "walkthrough.failed.description": "Fehlerbericht zurück in den Chat kopieren, dann wiederholt die KI die Änderung am aktuellen Code.",
+  "walkthrough.failed.alt": "Fehlerbericht mit Grund und dem nächstgelegenen passenden Block"
 }

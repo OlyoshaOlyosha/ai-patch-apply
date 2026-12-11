@@ -11,6 +11,7 @@
   "config.patchHistory.off": "Não manter histórico de patches.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
+  "welcome.start": "O AI Patch aplica alterações de código de uma resposta de IA aos seus arquivos.\n\n1. Copie a resposta da IA (ela deve conter blocos de código BEFORE/AFTER).\n2. Pressione Ctrl+Alt+V ou [Aplicar da área de transferência](command:aiPatchApply.applyFromClipboard).\n3. Revise cada aba de diff e aceite-a com Ctrl+Alt+W.\n\nNão sabe se a IA vai responder no formato certo? [Copie o prompt](command:aiPatchApply.copyPrompt) e cole-o primeiro no chat.",
   "command.apply": "Aplicar da área de transferência",
   "command.applyPending": "Aplicar alterações pendentes",
   "command.cancelPending": "Cancelar alterações pendentes",
@@ -20,5 +21,19 @@
   "command.clearFailedReport": "Limpar a lista de falhas",
   "command.acceptDiff": "Aceitar o diff atual e ir para o próximo",
   "command.copyPrompt": "Copiar o prompt",
-  "command.showHistory": "Mostrar histórico de patches"
+  "command.showHistory": "Mostrar histórico de patches",
+  "walkthrough.title": "Comece com o AI Patch Apply",
+  "walkthrough.description": "Da resposta da IA às alterações revisadas no disco em quatro passos.",
+  "walkthrough.apply.title": "Aplique uma resposta da IA da área de transferência",
+  "walkthrough.apply.description": "Copie a resposta da IA e execute o comando. Cada arquivo abre como diff.",
+  "walkthrough.apply.alt": "Exemplo de resposta da IA com blocos de código BEFORE e AFTER",
+  "walkthrough.review.title": "Revise e aceite cada diff",
+  "walkthrough.review.description": "O lado direito é editável. Aceite com Ctrl+Alt+W, feche uma aba para excluí-la.",
+  "walkthrough.review.alt": "Uma aba de diff nativa com a alteração da IA à direita",
+  "walkthrough.prompt.title": "Faça a IA responder no formato certo",
+  "walkthrough.prompt.description": "Cole o prompt copiado em qualquer chat de IA para que ela responda com blocos BEFORE/AFTER.",
+  "walkthrough.prompt.alt": "O modelo de prompt que a extensão espera",
+  "walkthrough.failed.title": "Tente de novo uma alteração que não foi aplicada",
+  "walkthrough.failed.description": "Copie o relatório de falha de volta para o chat e a IA tenta de novo no código atual.",
+  "walkthrough.failed.alt": "Um relatório de falha com o motivo e o bloco mais parecido"
 }

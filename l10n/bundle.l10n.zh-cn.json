@@ -52,17 +52,18 @@
   "Pending changes ({0})": "待应用的更改 ({0})",
   "Pending changes": "待应用的更改",
   "Actions": "操作",
-  "No pending edits": "没有待应用的编辑",
   "Click to open diff": "点击打开差异对比",
   "Open diff": "打开差异对比",
   "{0} pending edits": "{0} 个待应用的编辑",
   "Some edits failed — copy the report for the AI.": "部分编辑失败——请复制供 AI 使用的报告。",
   "Apply from Clipboard": "从剪贴板应用",
-  "Copy Prompt": "复制提示词",
   "Copy Failed Report": "复制失败报告",
   "AI Patch: review restored — {0} pending file(s).": "AI Patch：评审已恢复 — {0} 个待处理文件。",
   "AI Patch: {0}": "AI Patch：{0}",
   "Will create new file here": "将在此处创建新文件",
   "Will be deleted": "将被删除",
-  "Will be modified": "将被修改"
+  "Will be modified": "将被修改",
+  "Copy an AI reply, then press Ctrl+Alt+V": "复制 AI 回复，然后按 Ctrl+Alt+V",
+  "Each edit opens as a diff you can review, edit and accept.": "每处修改都会以 diff 打开：查看、编辑并接受。",
+  "Copy Prompt for the AI": "复制给 AI 的提示词"
 }

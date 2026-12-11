@@ -11,6 +11,7 @@
   "config.patchHistory.off": "Ne pas conserver d’historique des correctifs.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
+  "welcome.start": "AI Patch applique les modifications de code d'une réponse d'IA à tes fichiers.\n\n1. Copie la réponse de l'IA (elle doit contenir des blocs de code BEFORE/AFTER).\n2. Appuie sur Ctrl+Alt+V ou [Appliquer depuis le presse-papiers](command:aiPatchApply.applyFromClipboard).\n3. Vérifie chaque onglet diff, puis accepte-le avec Ctrl+Alt+W.\n\nPas sûr que l'IA réponde au bon format ? [Copie le prompt](command:aiPatchApply.copyPrompt) et colle-le d'abord dans le chat.",
   "command.apply": "Appliquer depuis le presse-papiers",
   "command.applyPending": "Appliquer les modifications en attente",
   "command.cancelPending": "Annuler les modifications en attente",
@@ -20,5 +21,19 @@
   "command.clearFailedReport": "Effacer la liste des erreurs",
   "command.acceptDiff": "Accepter le diff actuel et passer au suivant",
   "command.copyPrompt": "Copier le prompt",
-  "command.showHistory": "Afficher l’historique des correctifs"
+  "command.showHistory": "Afficher l’historique des correctifs",
+  "walkthrough.title": "Bien démarrer avec AI Patch Apply",
+  "walkthrough.description": "De la réponse de l'IA aux modifications vérifiées sur le disque, en quatre étapes.",
+  "walkthrough.apply.title": "Applique une réponse IA depuis le presse-papiers",
+  "walkthrough.apply.description": "Copie la réponse de l'IA puis lance la commande. Chaque fichier s'ouvre en diff.",
+  "walkthrough.apply.alt": "Exemple de réponse d'IA avec des blocs de code BEFORE et AFTER",
+  "walkthrough.review.title": "Vérifie et accepte chaque diff",
+  "walkthrough.review.description": "Le côté droit est modifiable. Accepte avec Ctrl+Alt+W, ferme un onglet pour l'exclure.",
+  "walkthrough.review.alt": "Un onglet diff natif avec la modification de l'IA à droite",
+  "walkthrough.prompt.title": "Fais répondre l'IA au bon format",
+  "walkthrough.prompt.description": "Colle le prompt copié dans n'importe quel chat d'IA pour qu'elle réponde en blocs BEFORE/AFTER.",
+  "walkthrough.prompt.alt": "Le modèle de prompt attendu par l'extension",
+  "walkthrough.failed.title": "Réessaie une modification non appliquée",
+  "walkthrough.failed.description": "Recopie le rapport d'échec dans le chat et l'IA réessaiera sur le code actuel.",
+  "walkthrough.failed.alt": "Un rapport d'échec avec la raison et le bloc le plus proche"
 }

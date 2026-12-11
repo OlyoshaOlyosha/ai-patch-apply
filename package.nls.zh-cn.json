@@ -11,6 +11,7 @@
   "config.patchHistory.off": "不保留补丁历史。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
+  "welcome.start": "AI Patch 将 AI 对话回复中的代码修改应用到你的文件。\n\n1. 复制 AI 的回复（必须包含 BEFORE/AFTER 代码块）。\n2. 按 Ctrl+Alt+V 或 [从剪贴板应用](command:aiPatchApply.applyFromClipboard)。\n3. 逐个查看 diff 标签页，按 Ctrl+Alt+W 接受。\n\n不确定 AI 会按正确格式回复？先 [复制提示词](command:aiPatchApply.copyPrompt) 粘贴到对话中。",
   "command.apply": "从剪贴板应用",
   "command.applyPending": "应用待定更改",
   "command.cancelPending": "取消待定更改",
@@ -20,5 +21,19 @@
   "command.clearFailedReport": "清除失败列表",
   "command.acceptDiff": "接受当前差异并转到下一个",
   "command.copyPrompt": "复制提示词",
-  "command.showHistory": "显示补丁历史"
+  "command.showHistory": "显示补丁历史",
+  "walkthrough.title": "开始使用 AI Patch Apply",
+  "walkthrough.description": "从 AI 对话回复到磁盘上已审核的修改，共四步。",
+  "walkthrough.apply.title": "从剪贴板应用 AI 回复",
+  "walkthrough.apply.description": "复制 AI 回复，然后运行命令。每个文件都会以 diff 打开。",
+  "walkthrough.apply.alt": "包含 BEFORE 和 AFTER 代码块的 AI 回复示例",
+  "walkthrough.review.title": "查看并接受每个 diff",
+  "walkthrough.review.description": "右侧可编辑。按 Ctrl+Alt+W 接受，关闭标签页即排除。",
+  "walkthrough.review.alt": "右侧显示 AI 修改的原生 diff 标签页",
+  "walkthrough.prompt.title": "让 AI 按正确格式回复",
+  "walkthrough.prompt.description": "把复制的提示词粘贴到任意 AI 对话中，让它用 BEFORE/AFTER 代码块回复。",
+  "walkthrough.prompt.alt": "扩展期望的提示词模板",
+  "walkthrough.failed.title": "重试未应用的修改",
+  "walkthrough.failed.description": "把失败报告复制回对话，AI 会针对当前代码重试。",
+  "walkthrough.failed.alt": "包含原因和最接近匹配块的失败报告"
 }

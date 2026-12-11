@@ -52,17 +52,18 @@
   "Pending changes ({0})": "Ausstehende Änderungen ({0})",
   "Pending changes": "Ausstehende Änderungen",
   "Actions": "Aktionen",
-  "No pending edits": "Keine ausstehenden Änderungen",
   "Click to open diff": "Klicken, um den Diff zu öffnen",
   "Open diff": "Diff öffnen",
   "{0} pending edits": "{0} ausstehende Änderungen",
   "Some edits failed — copy the report for the AI.": "Einige Änderungen sind fehlgeschlagen — Bericht für die KI kopieren.",
   "Apply from Clipboard": "Aus der Zwischenablage anwenden",
-  "Copy Prompt": "Prompt kopieren",
   "Copy Failed Report": "Fehlerbericht kopieren",
   "AI Patch: review restored — {0} pending file(s).": "AI Patch: Review wiederhergestellt — {0} Datei(en) ausstehend.",
   "AI Patch: {0}": "AI Patch: {0}",
   "Will create new file here": "Hier wird eine neue Datei erstellt",
   "Will be deleted": "Wird gelöscht",
-  "Will be modified": "Wird geändert"
+  "Will be modified": "Wird geändert",
+  "Copy an AI reply, then press Ctrl+Alt+V": "KI-Antwort kopieren, dann Ctrl+Alt+V drücken",
+  "Each edit opens as a diff you can review, edit and accept.": "Jede Änderung öffnet sich als Diff: prüfen, bearbeiten, übernehmen.",
+  "Copy Prompt for the AI": "Prompt für die KI kopieren"
 }

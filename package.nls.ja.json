@@ -11,6 +11,7 @@
   "config.patchHistory.off": "パッチ履歴を記録しません。",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
+  "welcome.start": "AI Patch は AI チャットの返答にあるコード変更をファイルに適用します。\n\n1. AI の返答をコピーする（BEFORE/AFTER コードブロックが必要）。\n2. Ctrl+Alt+V または [クリップボードから適用](command:aiPatchApply.applyFromClipboard) を実行。\n3. 各 diff タブを確認し、Ctrl+Alt+W で受け入れる。\n\nAI が正しい形式で返すか不安なら、先に [プロンプトをコピー](command:aiPatchApply.copyPrompt) してチャットに貼り付け。",
   "command.apply": "クリップボードから適用",
   "command.applyPending": "保留中の変更を適用",
   "command.cancelPending": "保留中の変更をキャンセル",
@@ -20,5 +21,19 @@
   "command.clearFailedReport": "失敗リストをクリア",
   "command.acceptDiff": "現在の差分を承認して次へ",
   "command.copyPrompt": "プロンプトをコピー",
-  "command.showHistory": "パッチ履歴を表示"
+  "command.showHistory": "パッチ履歴を表示",
+  "walkthrough.title": "AI Patch Apply をはじめる",
+  "walkthrough.description": "AI の返答からディスク上の確認済みの変更まで 4 ステップ。",
+  "walkthrough.apply.title": "クリップボードの AI 返答を適用する",
+  "walkthrough.apply.description": "AI の返答をコピーしてコマンドを実行。各ファイルが diff で開きます。",
+  "walkthrough.apply.alt": "BEFORE と AFTER のコードブロックを含む AI 返答の例",
+  "walkthrough.review.title": "各 diff を確認して受け入れる",
+  "walkthrough.review.description": "右側は編集できます。Ctrl+Alt+W で受け入れ、タブを閉じると除外。",
+  "walkthrough.review.alt": "右側に AI の変更があるネイティブの diff タブ",
+  "walkthrough.prompt.title": "AI に正しい形式で答えさせる",
+  "walkthrough.prompt.description": "コピーしたプロンプトを AI チャットに貼り付けると、BEFORE/AFTER ブロックで返答します。",
+  "walkthrough.prompt.alt": "拡張機能が期待するプロンプトテンプレート",
+  "walkthrough.failed.title": "適用できなかった変更をやり直す",
+  "walkthrough.failed.description": "失敗レポートをチャットに貼り戻すと、AI が現在のコードに対してやり直します。",
+  "walkthrough.failed.alt": "理由と最も近い一致ブロックを含む失敗レポート"
 }

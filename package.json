@@ -2,7 +2,7 @@
   "name": "ai-patch-apply",
   "displayName": "AI Patch Apply",
   "description": "Apply AI code changes from your chat — paste a reply with BEFORE/AFTER blocks, review each edit in a native diff, accept or reject. Works with ChatGPT, Claude, Gemini and any other chat.",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "publisher": "OlyoshaOlyosha",
   "keywords": [
     "ai",
@@ -113,6 +113,60 @@
         }
       ]
     },
+    "viewsWelcome": [
+      {
+        "view": "aiPatchApply.view",
+        "contents": "%welcome.start%"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "aiPatchApply.getStarted",
+        "title": "%walkthrough.title%",
+        "description": "%walkthrough.description%",
+        "steps": [
+          {
+            "id": "apply",
+            "title": "%walkthrough.apply.title%",
+            "description": "%walkthrough.apply.description%\n[Apply from Clipboard](command:aiPatchApply.applyFromClipboard)",
+            "media": {
+              "markdown": "walkthrough/apply.md",
+              "altText": "%walkthrough.apply.alt%"
+            },
+            "completionEvents": ["onCommand:aiPatchApply.applyFromClipboard"]
+          },
+          {
+            "id": "review",
+            "title": "%walkthrough.review.title%",
+            "description": "%walkthrough.review.description%",
+            "media": {
+              "markdown": "walkthrough/review.md",
+              "altText": "%walkthrough.review.alt%"
+            },
+            "completionEvents": ["onCommand:aiPatchApply.acceptCurrentDiff"]
+          },
+          {
+            "id": "prompt",
+            "title": "%walkthrough.prompt.title%",
+            "description": "%walkthrough.prompt.description%\n[Copy Prompt](command:aiPatchApply.copyPrompt)",
+            "media": {
+              "markdown": "walkthrough/prompt.md",
+              "altText": "%walkthrough.prompt.alt%"
+            },
+            "completionEvents": ["onCommand:aiPatchApply.copyPrompt"]
+          },
+          {
+            "id": "failed",
+            "title": "%walkthrough.failed.title%",
+            "description": "%walkthrough.failed.description%",
+            "media": {
+              "markdown": "walkthrough/failed.md",
+              "altText": "%walkthrough.failed.alt%"
+            }
+          }
+        ]
+      }
+    ],
     "configuration": {
       "title": "%config.title%",
       "properties": {

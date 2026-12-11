@@ -11,6 +11,7 @@
   "config.patchHistory.off": "Do not keep a patch history.",
   "views.container": "AI Patch Apply",
   "views.view": "AI Patch",
+  "welcome.start": "AI Patch applies code changes from an AI chat reply to your files.\n\n1. Copy the AI reply (it must contain BEFORE/AFTER code blocks).\n2. Press Ctrl+Alt+V or [Apply from Clipboard](command:aiPatchApply.applyFromClipboard).\n3. Review each diff tab, then accept with Ctrl+Alt+W.\n\nNot sure the AI will answer in the right format? [Copy Prompt for the AI](command:aiPatchApply.copyPrompt) and paste it into the chat first.",
   "command.apply": "Apply from Clipboard",
   "command.applyPending": "Apply Pending",
   "command.cancelPending": "Cancel Pending",
@@ -20,5 +21,19 @@
   "command.clearFailedReport": "Clear Failed Report",
   "command.acceptDiff": "Accept Current Diff and Go to Next",
   "command.copyPrompt": "Copy Prompt",
-  "command.showHistory": "Show Patch History"
+  "command.showHistory": "Show Patch History",
+  "walkthrough.title": "Get started with AI Patch Apply",
+  "walkthrough.description": "From an AI chat reply to reviewed edits on disk in four steps.",
+  "walkthrough.apply.title": "Apply an AI reply from the clipboard",
+  "walkthrough.apply.description": "Copy the AI reply, then run the command. Each file opens as a diff.",
+  "walkthrough.apply.alt": "Example of an AI reply with BEFORE and AFTER code blocks",
+  "walkthrough.review.title": "Review and accept each diff",
+  "walkthrough.review.description": "The right side is editable. Accept with Ctrl+Alt+W, close a tab to exclude it.",
+  "walkthrough.review.alt": "A native diff tab with the AI edit on the right",
+  "walkthrough.prompt.title": "Make the AI answer in the right format",
+  "walkthrough.prompt.description": "Paste the copied prompt into any AI chat so it replies with BEFORE/AFTER blocks.",
+  "walkthrough.prompt.alt": "The prompt template the extension expects the AI to follow",
+  "walkthrough.failed.title": "Retry an edit that did not apply",
+  "walkthrough.failed.description": "Copy the failed report back into the chat and the AI retries against the current code.",
+  "walkthrough.failed.alt": "A failed report with the reason and the closest matching block"
 }
