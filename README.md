@@ -53,6 +53,8 @@ The extension matches against what the editor shows, including unsaved changes. 
 
 The extension expects a strict response format. Run the **AI Patch: Copy Prompt** command and paste the copied prompt into any AI chat — the AI will then answer with `BEFORE`/`AFTER` blocks the extension can parse.
 
+Need to give the AI more context first? Gather the relevant files with a context-copying tool such as [Files2Prompt](https://github.com/Thomas-McKanna/Files2Prompt) (or simply paste them into the chat), then apply the reply here.
+
 ## Expected input format
 
 ````
