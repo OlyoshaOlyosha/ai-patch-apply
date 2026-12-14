@@ -89,6 +89,12 @@
       }
     ],
     "menus": {
+      "commandPalette": [
+        {
+          "command": "aiPatchApply.openPending",
+          "when": "false"
+        }
+      ],
       "view/title": [
         {
           "command": "aiPatchApply.applyFromClipboard",
