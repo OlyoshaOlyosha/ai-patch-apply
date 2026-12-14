@@ -1,7 +1,7 @@
 {
   "name": "ai-patch-apply",
   "displayName": "AI Patch Apply",
-  "description": "Apply AI code changes from your chat — paste a reply with BEFORE/AFTER blocks, review each edit in a native diff, accept or reject. Works with ChatGPT, Claude, Gemini and any other chat.",
+  "description": "Apply AI edits from your chat to your workspace — paste a reply with BEFORE/AFTER blocks, review each edit in a native diff, accept or reject. Works on code, notes, docs and any text file, with ChatGPT, Claude, Gemini and any other chat.",
   "version": "1.4.0",
   "publisher": "OlyoshaOlyosha",
   "keywords": [

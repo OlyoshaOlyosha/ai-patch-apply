@@ -4,7 +4,7 @@
 [![Installs](https://vsmarketplacebadges.dev/installs-short/OlyoshaOlyosha.ai-patch-apply.svg)](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply)
 [![License](https://img.shields.io/github/license/OlyoshaOlyosha/ai-patch-apply)](LICENSE)
 
-Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGPT, Claude, Gemini — any chat) containing structured `BEFORE` / `AFTER` code blocks, paste it in with one shortcut, and review every edit in VS Code's native diff view before accepting it.
+Apply AI changes from your chat to your workspace. Copy an AI reply (ChatGPT, Claude, Gemini — any chat) containing structured `BEFORE` / `AFTER` code blocks, paste it in with one shortcut, and review every edit in VS Code's native diff view before accepting it. It works on any text file in the workspace, not just code: Markdown notes (an Obsidian vault is just a folder), documentation, configs, prompts.
 
 ![Reviewing AI edits in the AI Patch panel and a native diff tab](https://raw.githubusercontent.com/OlyoshaOlyosha/ai-patch-apply/main/docs/screenshots/overview.png)
 
