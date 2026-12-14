@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (2026-12-14)
+
+- README and the extension description present it for any text file — notes, docs, configs — not only code, and point to Files2Prompt for gathering AI context.
+- The context-only "Open Diff" command no longer clutters the Command Palette.
+
 ## 1.4.0 (2026-12-11)
 
 - Multi-root workspaces: a path without a folder prefix is resolved by the file itself — the preferred folder first, then a unique match in another folder; an ambiguous path is refused with a clear reason instead of editing the first folder. `(new file)` targets infer their folder from the nearest existing parent, and the folder order no longer decides anything.
@@ -34,7 +39,6 @@
 ## 1.2.1 (2026-12-01)
 
 - Marketplace metadata: broader search keywords (gemini, openai, copilot, paste, code edit) and categories. No code changes.
-
 
 ## 1.2.0 (2026-12-01)
 
