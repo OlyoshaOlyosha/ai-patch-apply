@@ -10,6 +10,8 @@ Apply AI code changes from your chat to your workspace. Copy an AI reply (ChatGP
 
 Requires VS Code 1.85 or newer.
 
+Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=OlyoshaOlyosha.ai-patch-apply) (`code --install-extension OlyoshaOlyosha.ai-patch-apply`), or build the vsix locally — see [Build & install locally](#build--install-locally).
+
 ## Usage
 
 1. Copy the entire AI response to the clipboard.
