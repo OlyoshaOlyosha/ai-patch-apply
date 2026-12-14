@@ -14,7 +14,7 @@ To try the extension: open the folder in VS Code and press `F5`. A second window
 
 ## Architecture rules
 
-- **Pure modules.** `src/parser.ts`, `src/match.ts` and `src/prompt.ts` must not import `vscode` — that is what makes them unit-testable without mocking the extension host. VS Code API code belongs in `applier.ts`, `view.ts`, `decorations.ts`, `extension.ts`.
+- **Pure modules.** `src/parser.ts`, `src/match.ts`, `src/history.ts` and `src/prompt.ts` must not import `vscode` — that is what makes them unit-testable without mocking the extension host. VS Code API code belongs in the modules that touch the editor (`applier.ts`, `review.ts`, `view.ts`, `decorations.ts`, `extension.ts`, …).
 - **No runtime dependencies.** `dependencies` in `package.json` stays empty; the vsix ships without `node_modules`.
 - **Never write outside the workspace folder.** Every AI-provided path passes through `pathIsInside()` before use — keep that guard in place.
 - **Every failure mode produces a `Failed` entry** with a canonical English `reason`. Reasons are never translated or localized: they are fed back to the AI verbatim in the failure report, and they surface as-is in the logs. Silent skips are bugs.
@@ -30,7 +30,7 @@ Locale follows the VS Code display language; English is the fallback. Logs in th
 
 ## Tests
 
-`tests/parser.test.ts` and `tests/match.test.ts` cover the pure modules. When you fix a parser or matching bug, add a regression test next to the existing ones. The VS Code API layer is verified manually in the Extension Development Host — if your change touches it, say so in the PR and describe how you checked it.
+`tests/parser.test.ts`, `tests/match.test.ts` and `tests/history.test.ts` cover the pure modules. When you fix a parser or matching bug, add a regression test next to the existing ones. The VS Code API layer is covered by `node scripts/verify-live.js` (a real VS Code, ~1 GB download on first run; CI runs it on push) and verified manually in the Extension Development Host — if your change touches it, say so in the PR and describe how you checked it.
 
 ## Commits
 

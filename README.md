@@ -103,6 +103,7 @@ A deletion needs no code blocks at all:
 | AI Patch: Clear Failed Report | — |
 | AI Patch: Copy Prompt | — |
 | AI Patch: Show Patch History | — |
+| AI Patch: Show Log | — |
 
 Undo/redo works per patch (up to 10 steps back), and a review interrupted by a window reload is restored: the pending diff tabs re-open on startup.
 
