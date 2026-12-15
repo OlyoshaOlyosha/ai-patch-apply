@@ -307,8 +307,22 @@ export function setReviewContext(context: vscode.ExtensionContext): void {
 function fireChanged(): void {
   // Persist first: the UI callback can throw (e.g. a disposed webview), and a
   // throw must not leave the stored review out of sync with in-memory state.
-  if (reviewContext) void persistReview(reviewContext);
+  enqueuePersist();
   onChanged?.();
+}
+
+// Persists run one at a time: overlapping globalState writes could land out
+// of order and leave an older review to be restored after a reload.
+let persistChain: Promise<void> = Promise.resolve();
+
+function enqueuePersist(): void {
+  if (!reviewContext) return;
+  const ctx = reviewContext;
+  persistChain = persistChain
+    .then(() => persistReview(ctx))
+    .catch(() => {
+      // A failed write only loses the resume feature; the session continues.
+    });
 }
 
 export function setPending(prepared: PreparedChange[], initialCount: number, hash: string | null): void {
@@ -363,7 +377,7 @@ function schedulePersist(): void {
   if (persistTimer !== undefined) clearTimeout(persistTimer);
   persistTimer = setTimeout(() => {
     persistTimer = undefined;
-    if (reviewContext) void persistReview(reviewContext);
+    enqueuePersist();
   }, 750);
 }
 
