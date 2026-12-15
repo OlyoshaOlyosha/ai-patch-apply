@@ -566,3 +566,29 @@ describe('firstCharDiff', () => {
     expect(firstCharDiff('same', 'same')).toBeNull();
   });
 });
+describe('pickRoot — edges', () => {
+  it('returns -1 for an empty folder list', () => {
+    expect(pickRoot([], 0)).toBe(-1);
+  });
+
+  it('still finds the unique folder when the preferred index is out of range', () => {
+    expect(pickRoot([false, true], 5)).toBe(1);
+  });
+});
+
+describe('preview — 80-char boundary', () => {
+  it('does not truncate exactly 80 chars', () => {
+    const s = 'a'.repeat(80);
+    expect(preview(s)).toBe(s);
+  });
+
+  it('truncates 81 chars with an ellipsis', () => {
+    expect(preview('a'.repeat(81))).toBe('a'.repeat(80) + '…');
+  });
+});
+
+describe('langFromPath — case', () => {
+  it('is case-insensitive about the extension', () => {
+    expect(langFromPath('src/A.TS')).toBe('typescript');
+  });
+});

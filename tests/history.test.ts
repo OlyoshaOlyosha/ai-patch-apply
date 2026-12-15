@@ -221,3 +221,35 @@ describe('formatHistory', () => {
     expect(md).toContain('**Wanted AFTER**');
   });
 });
+
+describe('truncateForJournal — boundary', () => {
+  it('keeps a fragment exactly at the limit', () => {
+    const s = 'x'.repeat(10);
+    expect(truncateForJournal(s, 10)).toBe(s);
+  });
+
+  it('truncates one char over and reports the remainder', () => {
+    expect(truncateForJournal('x'.repeat(11), 10)).toBe(
+      'x'.repeat(10) + '\n… (+1 chars truncated)',
+    );
+  });
+});
+
+describe('formatHistory — kinds and empty sections', () => {
+  it('renders undo and redo runs', () => {
+    const md = formatHistory([
+      makeSimpleEntry(T, 'undo', 2, 1),
+      makeSimpleEntry(T + 1, 'redo', 2, 0),
+    ]);
+    expect(md).toContain('- Redo runs: 1');
+    expect(md).toContain('undo: 2 file(s) restored, 1 skipped (changed after apply)');
+    expect(md).toContain('redo: 2 file(s) re-applied, 0 skipped (changed after undo)');
+    expect(md).not.toContain('## Failure reasons');
+  });
+
+  it('drops zero-count strategies from the entry line', () => {
+    const md = formatHistory([prepareEntry({ matchedVia: { exact: 1, fuzzy: 0 } })]);
+    expect(md).toContain('matched: exact ×1');
+    expect(md).not.toContain('fuzzy ×0');
+  });
+});

@@ -741,3 +741,37 @@ describe('parseClipboard — fence length handling', () => {
     expect(changes[0].parseError).toContain('markdown directives');
   });
 });
+
+describe('parseClipboard — missing blocks', () => {
+  const loc = (func?: string) =>
+    func ? `**Location:** File: \`a.ts\` | Function: \`${func}\`` : '**Location:** File: `a.ts`';
+
+  it('flags a missing AFTER block', () => {
+    const text = [loc(), '', '**BEFORE:**', '```ts', 'const x = 1;', '```'].join('\n');
+    const [c] = parseClipboard(text);
+    expect(c.parseError).toBe('missing AFTER block');
+  });
+
+  it('flags an empty BEFORE block', () => {
+    const text = [
+      loc(),
+      '',
+      '**BEFORE:**',
+      '```ts',
+      '',
+      '```',
+      '',
+      '**AFTER:**',
+      '```ts',
+      'const x = 2;',
+      '```',
+    ].join('\n');
+    const [c] = parseClipboard(text);
+    expect(c.parseError).toBe('empty BEFORE block');
+  });
+
+  it('flags a new file with no code block at all', () => {
+    const [c] = parseClipboard(loc('(new file)'));
+    expect(c.parseError).toBe('new file has no code block');
+  });
+});
