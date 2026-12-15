@@ -51,6 +51,17 @@ async function main() {
     );
   };
 
+  const countDiffTabs = () => {
+    let n = 0;
+    for (const g of vscode.window.tabGroups.all) {
+      for (const tab of g.tabs) {
+        const l = typeof tab.label === 'string' ? tab.label : '';
+        if (l.startsWith('🟣') || l.startsWith('🔵') || l.startsWith('🔴')) n++;
+      }
+    }
+    return n;
+  };
+
   let ext = vscode.extensions.getExtension('undefined_publisher.ai-patch-apply');
   if (!ext) ext = vscode.extensions.all.find((e) => /ai-patch-apply/.test(e.id));
   ok('extension found', !!ext);
@@ -94,14 +105,18 @@ async function main() {
   // restorable (after a reload, activate() runs the same restore path).
   const restored = await vscode.commands.executeCommand('aiPatchApply.restorePendingReview');
   ok('pending review persisted and restorable', restored === 1);
-  let diffTabs = 0;
-  for (const g of vscode.window.tabGroups.all) {
-    for (const tab of g.tabs) {
-      const l = typeof tab.label === 'string' ? tab.label : '';
-      if (l.startsWith('🟣') || l.startsWith('🔵') || l.startsWith('🔴')) diffTabs++;
-    }
-  }
-  ok('restore re-opened the diff tabs', diffTabs >= 1);
+  ok('restore re-opened the diff tabs', countDiffTabs() >= 1);
+
+  // Re-pasting the same clipboard while a review is pending must reveal the
+  // existing diff tabs, not open duplicates.
+  const tabsBeforeReveal = countDiffTabs();
+  await vscode.env.clipboard.writeText(SAMPLE);
+  await vscode.commands.executeCommand('aiPatchApply.applyFromClipboard');
+  await new Promise((r) => setTimeout(r, 300));
+  ok(
+    'same clipboard re-paste does not duplicate diff tabs',
+    countDiffTabs() === tabsBeforeReveal,
+  );
 
   // Editable preview: the diff's right side is a writable virtual document
   // (ai-patch-mem:) — the user can touch up the AI's code before accepting.
