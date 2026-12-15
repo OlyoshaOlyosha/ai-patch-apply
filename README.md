@@ -146,7 +146,7 @@ Then run **Developer: Reload Window** — the new version works in every project
 
 Open the folder in VS Code and press `F5`. A second window ("Extension Development Host") opens — test the command there.
 
-Run the unit tests with `npm test`. After changing UI strings, run `npm run check-l10n` to make sure every locale bundle is in sync. To run the live smoke test (real VS Code, 37 checks): `node scripts/verify-live.js` — the same test runs in CI on every push.
+Run the unit tests with `npm test`. After changing UI strings, run `npm run check-l10n` to make sure every locale bundle is in sync. To run the live smoke test (real VS Code, 38 checks): `node scripts/verify-live.js` — the same test runs in CI on every push.
 
 Bug reports and contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the few rules the codebase lives by. Found a problem? [Open an issue](https://github.com/OlyoshaOlyosha/ai-patch-apply/issues) (there is a template; a clipboard sample makes it fixable in minutes).
 
