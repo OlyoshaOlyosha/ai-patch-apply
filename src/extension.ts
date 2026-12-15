@@ -855,8 +855,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       }
 
       try {
-        await commitPrepared([p], log);
+        // Snapshot before the commit, like the batch apply: a commit that
+        // succeeds must never leave the change without an undo entry.
         await pushSnapshot(context, [p], getLastPendingHash());
+        await commitPrepared([p], log);
         log(`accept ${p.file}: applied, ${pending.length - 1} left`);
         await recordHistory(
           context,
