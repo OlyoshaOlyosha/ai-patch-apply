@@ -78,12 +78,12 @@ const FAILED_STATE_KEY = 'aiPatch.lastFailedState';
 // One long-running command at a time: a second trigger while the first is
 // awaiting could apply the same patch twice (two undo snapshots, two saves).
 let busy = false;
-function serialized(fn: () => Promise<void>): () => Promise<void> {
+function serialized<T>(fn: () => Promise<T>): () => Promise<T | undefined> {
   return async () => {
-    if (busy) return;
+    if (busy) return undefined;
     busy = true;
     try {
-      await fn();
+      return await fn();
     } finally {
       busy = false;
     }
@@ -260,7 +260,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   // so the smoke test can exercise the restore path in-session.
   const restoreCmd = vscode.commands.registerCommand(
     'aiPatchApply.restorePendingReview',
-    async () => {
+    serialized(async () => {
       const cfg = vscode.workspace.getConfiguration('aiPatch');
       const restored = await restorePendingReview(context, {
         pinTabs: cfg.get<boolean>('pinDiffTabs', true),
@@ -273,7 +273,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         );
       }
       return restored;
-    },
+    }),
   );
   context.subscriptions.push(restoreCmd);
 
@@ -529,6 +529,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       const stale: string[] = [];
       const fresh: PreparedChange[] = [];
       for (const p of pending) {
+        // A diff tab closed while we were checking drops its file from the
+        // review: never apply what the user just excluded.
+        if (!getPending()?.includes(p)) continue;
         try {
           if (p.isNew) {
             let exists = false;
@@ -853,6 +856,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         );
         return;
       }
+      if (!getPending()?.includes(p)) return;
 
       try {
         // Snapshot before the commit, like the batch apply: a commit that
