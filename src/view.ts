@@ -47,6 +47,8 @@ export class PatchViewProvider implements vscode.WebviewViewProvider {
   private view: vscode.WebviewView | undefined;
   private pending: PreparedChange[] | null = null;
   private failedCount = 0;
+  private nonceValue = '';
+  private lastHtml = '';
   private readonly extensionUri: vscode.Uri;
 
   constructor(extensionUri: vscode.Uri) {
@@ -55,6 +57,8 @@ export class PatchViewProvider implements vscode.WebviewViewProvider {
 
   resolveWebviewView(view: vscode.WebviewView): void {
     this.view = view;
+    this.nonceValue = nonce();
+    this.lastHtml = '';
     // VS Code disposes the view when the user hides it; keeping the stale
     // reference would make the next render throw on a disposed webview.
     view.onDidDispose(() => {
@@ -95,8 +99,8 @@ export class PatchViewProvider implements vscode.WebviewViewProvider {
     const styleUri = webview.asWebviewUri(
       vscode.Uri.joinPath(this.extensionUri, 'media', 'view.css'),
     );
-    const n = nonce();
-    webview.html = `<!DOCTYPE html>
+    const n = this.nonceValue;
+    const html = `<!DOCTYPE html>
 <html lang="${esc(vscode.env.language)}">
 <head>
 <meta charset="UTF-8">
@@ -109,6 +113,11 @@ ${this.body()}
 <script nonce="${n}" src="${scriptUri}"></script>
 </body>
 </html>`;
+    // Re-assigning html reloads the page (and resets its scroll): skip when
+    // nothing visible changed.
+    if (html === this.lastHtml) return;
+    this.lastHtml = html;
+    webview.html = html;
   }
 
   private button(label: string, icon: string, command: string, primary = false): string {
