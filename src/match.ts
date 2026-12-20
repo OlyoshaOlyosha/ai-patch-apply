@@ -98,6 +98,29 @@ export function splitWorkspaceFolder(
   return { rest: normalized };
 }
 
+// An AI may paste an absolute Windows path ("E:/proj/src/a.ts"). Strips the
+// workspace folder it belongs to, so the rest resolves like a relative path.
+// Drive letters compare case-insensitively and only whole segments match
+// (E:/proj2 is not inside E:/proj). folderIndex -1 means drive-absolute but
+// outside every folder; undefined means the path is not drive-absolute.
+export function stripAbsoluteRoot(
+  file: string,
+  folderPaths: string[],
+): { folderIndex: number; rest: string } | undefined {
+  const normalized = normalizePath(file);
+  if (!/^[a-zA-Z]:\//.test(normalized)) return undefined;
+  const target = normalized.toLowerCase();
+  for (let i = 0; i < folderPaths.length; i++) {
+    const root = normalizePath(folderPaths[i]).replace(/\/+$/, '');
+    const cmp = root.toLowerCase();
+    if (target === cmp) return { folderIndex: i, rest: '' };
+    if (target.startsWith(cmp + '/')) {
+      return { folderIndex: i, rest: normalized.slice(root.length + 1) };
+    }
+  }
+  return { folderIndex: -1, rest: normalized };
+}
+
 // Multi-root resolution: a relative path without a folder prefix may exist in
 // several workspace folders. The preferred root (derived from the rest of the
 // patch) wins when it has the file; otherwise the file may live in exactly one

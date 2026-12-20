@@ -13,6 +13,7 @@ import {
   SimilarBlock,
   CharDiff,
   normalizePath,
+  stripAbsoluteRoot,
   splitWorkspaceFolder,
   pickRoot,
   preview,
@@ -659,6 +660,13 @@ async function ensureParentDir(fileUri: vscode.Uri): Promise<void> {
 
 async function resolveNewFilePath(file: string, root: vscode.Uri): Promise<vscode.Uri> {
   const folders = vscode.workspace.workspaceFolders ?? [];
+  const abs = stripAbsoluteRoot(file, folders.map((f) => f.uri.fsPath));
+  if (abs) {
+    // Outside every folder: a path the caller's containment check rejects.
+    return abs.folderIndex < 0
+      ? vscode.Uri.file(abs.rest)
+      : vscode.Uri.joinPath(folders[abs.folderIndex].uri, abs.rest);
+  }
   const { folder, rest } = splitWorkspaceFolder(
     file,
     folders.map((f) => f.name),
@@ -753,6 +761,20 @@ export async function resolveFile(
       return undefined;
     }
   };
+
+  // An absolute path ("E:/proj/src/a.ts") is mapped into the folder that
+  // contains it before any other rule: it is never relative to a root.
+  const abs = stripAbsoluteRoot(file, folders.map((f) => f.uri.fsPath));
+  if (abs) {
+    if (abs.folderIndex < 0) {
+      if (diag) diag.reason = 'file is outside the workspace';
+      return undefined;
+    }
+    const owner = folders[abs.folderIndex];
+    const uri = await tryStat(vscode.Uri.joinPath(owner.uri, abs.rest), owner.uri);
+    if (!uri && diag) diag.reason = 'file not found in workspace';
+    return uri;
+  }
 
   // A leading folder name means THAT folder, not the preferred root: in a
   // multi-root workspace the change may belong to a different folder, and

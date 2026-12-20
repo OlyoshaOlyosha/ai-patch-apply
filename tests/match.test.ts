@@ -8,6 +8,7 @@ import {
   pathIsInside,
   normalizePath,
   splitWorkspaceFolder,
+  stripAbsoluteRoot,
   pickRoot,
   preview,
   detectEol,
@@ -590,5 +591,47 @@ describe('preview — 80-char boundary', () => {
 describe('langFromPath — case', () => {
   it('is case-insensitive about the extension', () => {
     expect(langFromPath('src/A.TS')).toBe('typescript');
+  });
+});
+
+describe('stripAbsoluteRoot', () => {
+  const root = 'e:\\Documents\\Obsidian\\Daybook';
+
+  it('strips a matching root regardless of drive-letter case and slashes', () => {
+    expect(
+      stripAbsoluteRoot('E:/Documents/Obsidian/Daybook/00 Дневник/2026-12-18.md', [root]),
+    ).toEqual({ folderIndex: 0, rest: '00 Дневник/2026-12-18.md' });
+  });
+
+  it('matches the exact root with an empty rest', () => {
+    expect(stripAbsoluteRoot('E:/Documents/Obsidian/Daybook', [root])).toEqual({
+      folderIndex: 0,
+      rest: '',
+    });
+  });
+
+  it('reports -1 for an absolute path outside every folder', () => {
+    expect(stripAbsoluteRoot('D:/other/a.md', [root])).toEqual({
+      folderIndex: -1,
+      rest: 'D:/other/a.md',
+    });
+  });
+
+  it('does not match a sibling whose name merely starts with the root', () => {
+    expect(stripAbsoluteRoot('E:/Documents/Obsidian/Daybook2/a.md', [root])).toEqual({
+      folderIndex: -1,
+      rest: 'E:/Documents/Obsidian/Daybook2/a.md',
+    });
+  });
+
+  it('picks the right folder among several', () => {
+    expect(stripAbsoluteRoot('C:/work/b/a.md', ['C:/work/a', 'C:/work/b'])).toEqual({
+      folderIndex: 1,
+      rest: 'a.md',
+    });
+  });
+
+  it('returns undefined for a relative path', () => {
+    expect(stripAbsoluteRoot('src/a.ts', [root])).toBeUndefined();
   });
 });
