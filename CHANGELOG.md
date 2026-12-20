@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.2 (2026-12-21)
+
+- Absolute paths from the AI now resolve inside the workspace instead of failing as not found.
+- An accepted diff is snapshotted before the commit, so a failed snapshot cannot lose undo.
+- Closing a diff tab mid-apply no longer leaves the pending review inconsistent.
+- Persisted review writes are ordered, so a reload restores the latest review, not an older one.
+- The Activity Bar panel keeps its scroll position by skipping unchanged re-renders, and its webview runs with a stricter CSP and a cryptographic nonce.
+
 ## 1.4.1 (2026-12-14)
 
 - README and the extension description present it for any text file — notes, docs, configs — not only code, and point to Files2Prompt for gathering AI context.
